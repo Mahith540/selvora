@@ -9,7 +9,7 @@ export const site = {
     "Selvora is a Hyderabad boutique for handwoven sarees and thoughtfully made dresses — sourced from weaver families, styled for real life, and ordered with a simple WhatsApp message.",
   story: [
     "Selvora began with a trunk of my grandmother's sarees and a question: why does the most beautiful craft in the country feel so hard to buy honestly?",
-    "Today we work directly with weaver families in Pochampally, Gadwal, Narayanpet and Kanchipuram, and cut our dresses in small batches in Hyderabad. No warehouses, no middlemen — just pieces we'd wear ourselves.",
+    "Today we work directly with weavers and karigars from Pochampally and Venkatagiri to Varanasi and Kashmir, and pick our dresses in small batches here in Hyderabad. No warehouses, no middlemen — just pieces we'd wear ourselves.",
     "Message us like you'd message a friend. We'll send real photos in daylight, help with fit and draping, and pack every order by hand.",
   ],
   designer: {

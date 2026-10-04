@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { BookOpen, Heart, MessageCircleHeart, Ruler, Scissors, ShoppingBag, Sparkles, Truck, Leaf, ShieldCheck } from "lucide-react";
@@ -31,6 +32,7 @@ export function ProductDetail({ slug }: { slug: string }) {
   const wished = useShop((s) => (product ? s.wishlist.includes(product.id) : false));
   const toggleWish = useShop((s) => s.toggleWishlist);
   const addToBag = useShop((s) => s.addToBag);
+  const router = useRouter();
 
   const colours = useMemo(() => {
     const m = new Map<string, string | null>();
@@ -99,7 +101,7 @@ export function ProductDetail({ slug }: { slug: string }) {
     addToBag({ productId: product.id, colour: activeColour, size });
     toast.success("Added to your bag", {
       description: "Send the whole bag to us on WhatsApp when you're ready.",
-      action: { label: "View bag", onClick: () => (window.location.href = "/bag") },
+      action: { label: "View bag", onClick: () => router.push("/bag") },
     });
   };
 

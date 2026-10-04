@@ -34,7 +34,7 @@ export function Hero() {
             Woven stories, <em className="text-madder">worn by you.</em>
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted-foreground text-pretty">
-            Handwoven sarees from weaver families in Pochampally, Gadwal and Kanchipuram — and dresses cut in small batches in Hyderabad. See something you love? Just message us.
+            Ikkat, Venkatagiri, Banarasi, Jamdani, Kashmiri and pure silk sarees — plus easy dresses under ₹2,000. See something you love? Just message us.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href="/shop/sarees" className={cn(buttonVariants({ size: "xl" }), "font-semibold")}>

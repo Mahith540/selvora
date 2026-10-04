@@ -30,10 +30,10 @@ const SORTS: { value: SortKey; label: string }[] = [
 ];
 
 const PRICES = [
-  { id: "u5", label: `Under ${formatPrice(5000)}`, min: null, max: 4999 },
-  { id: "5-15", label: `${formatPrice(5000)} – ${formatPrice(15000)}`, min: 5000, max: 15000 },
-  { id: "15-30", label: `${formatPrice(15000)} – ${formatPrice(30000)}`, min: 15000, max: 30000 },
-  { id: "30p", label: `Above ${formatPrice(30000)}`, min: 30001, max: null },
+  { id: "u2", label: `Under ${formatPrice(2000)}`, min: null, max: 2000 },
+  { id: "2-10", label: `${formatPrice(2000)} – ${formatPrice(10000)}`, min: 2001, max: 10000 },
+  { id: "10-25", label: `${formatPrice(10000)} – ${formatPrice(25000)}`, min: 10001, max: 25000 },
+  { id: "25p", label: `Above ${formatPrice(25000)}`, min: 25001, max: null },
 ] as const;
 
 const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL"];
@@ -236,15 +236,15 @@ export function Listing({ categorySlug, subSlug }: { categorySlug?: string; subS
               <SlidersHorizontal aria-hidden /> Filters
               {activeChips.length > 0 && <span className="grid size-6 place-items-center rounded-full bg-madder text-xs text-primary-foreground">{activeChips.length}</span>}
             </Button>
-            <p className="mr-auto whitespace-nowrap text-[0.95rem] text-muted-foreground" aria-live="polite">
+            <p className="mr-auto min-w-0 truncate text-[0.95rem] text-muted-foreground" aria-live="polite">
               {products.length} {products.length === 1 ? "piece" : "pieces"}
             </p>
-            <label className="flex items-center gap-2 text-[0.95rem]">
+            <label className="flex min-w-0 items-center gap-2 text-[0.95rem]">
               <span className="hidden sm:inline text-muted-foreground">Sort</span>
               <select
                 value={f.sort}
                 onChange={(e) => update({ sort: e.target.value === "featured" ? null : e.target.value })}
-                className="h-11 rounded-lg border bg-card px-3 pr-8 text-[0.95rem]"
+                className="h-11 w-[8.75rem] rounded-lg border bg-card px-2.5 text-[0.95rem] sm:w-auto sm:px-3 sm:pr-8"
                 aria-label="Sort products"
               >
                 {SORTS.map((s) => (
