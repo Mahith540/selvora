@@ -49,7 +49,7 @@ export function WhatsAppButton({
         trackEnquiry(source, productIds);
         onSent?.();
       }}
-      className={cn(buttonVariants({ variant, size }), "font-semibold", className)}
+      className={cn(buttonVariants({ variant, size }), "font-semibold", size === "xl" && "h-auto min-h-12 whitespace-normal py-2.5 text-center", className)}
     >
       <WhatsAppIcon />
       <span>

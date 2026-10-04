@@ -6,16 +6,22 @@ export const site = {
   name: "Selvora",
   tagline: "Woven stories, worn by you.",
   description:
-    "Selvora is a Hyderabad boutique for handwoven sarees and thoughtfully made dresses — sourced from weaver families, styled for real life, and ordered with a simple WhatsApp message.",
+    "Selvora is a Hyderabad boutique for authentic, hard-to-find sarees and dresses — sourced from weaving towns, small workshops and hidden markets, and ordered with a simple WhatsApp message.",
+  /** About page headline */
+  aboutTitle: "Pieces worth searching for.",
   story: [
-    "Selvora began with a trunk of my grandmother's sarees and a question: why does the most beautiful craft in the country feel so hard to buy honestly?",
-    "Today we work directly with weavers and karigars from Pochampally and Venkatagiri to Varanasi and Kashmir, and pick our dresses in small batches here in Hyderabad. No warehouses, no middlemen — just pieces we'd wear ourselves.",
-    "Message us like you'd message a friend. We'll send real photos in daylight, help with fit and draping, and pack every order by hand.",
+    "Selvora started with a simple frustration: so many outfits look the same. The same designs on every shelf, the same pieces on every feed, and no way to know what's truly authentic.",
+    "So we went looking. We research, travel, and dig through weaving towns, small workshops, and hidden markets to find sarees and dresses that are genuinely special. If a piece doesn't pass our eye for quality, craftsmanship, and authenticity, it doesn't make it to Selvora.",
+  ],
+  promises: [
+    { title: "Authentic, always.", body: "Every piece is checked before it reaches you. What we call pure is pure." },
+    { title: "Rare by design.", body: "We pick unique pieces, so you won't see yours on everyone else." },
+    { title: "Honest value.", body: "We won't promise the cheapest price. Quality like this isn't cheap, but we promise it's worth every rupee." },
   ],
   designer: {
     name: "Your name here",
     role: "Founder & designer",
-    quote: "A saree should feel like it already knows you.",
+    quote: "Wear something no one else has.",
   },
   city: "Hyderabad",
   region: "Telangana, India",

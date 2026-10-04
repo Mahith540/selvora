@@ -60,7 +60,8 @@ export function Header() {
       </a>
       <div className="bg-madder-deep text-ivory">
         <p className="container-page py-1.5 text-center text-[0.82rem] tracking-wide">
-          Handwoven in India · Packed by hand in {`Hyderabad`} · <span className="whitespace-nowrap">Order on WhatsApp</span>
+          We&rsquo;re new — our first customers get our best offers ·{" "}
+          <Link href="/about#early-title" className="whitespace-nowrap font-semibold underline underline-offset-2">See perks</Link>
         </p>
       </div>
       <header

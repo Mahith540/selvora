@@ -4,8 +4,8 @@ import { site } from "@/config/site";
 import { absoluteUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Our story & contact",
-  description: `The story behind ${site.name}, how we work with weavers, fabric care, size guide and how to reach us in ${site.city}.`,
+  title: "About Selvora — pieces worth searching for",
+  description: `Why ${site.name} exists, what you can count on, personal styling sessions on WhatsApp, and first-customer perks. Based in ${site.city}.`,
   alternates: { canonical: "/about" },
 };
 

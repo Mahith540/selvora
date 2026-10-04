@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Clock, MapPin, MessageCircleHeart, Quote, X } from "lucide-react";
+import { ArrowRight, Clock, Gift, HeartHandshake, MapPin, MessageCircleHeart, Quote, Sparkles, X } from "lucide-react";
 import { InstagramIcon } from "@/components/brand/icons";
 import { SectionHeading, Selvedge } from "@/components/brand/brand";
 import { useCatalog } from "@/components/store/catalog-provider";
@@ -133,6 +133,23 @@ export function Lookbook() {
 }
 
 /* ================================================================== ABOUT */
+const STYLING_MESSAGE = [
+  "Hi Selvora! I'd like to book a personal styling session.",
+  "",
+  "Occasion: ",
+  "Saree or dress: ",
+  "Colours I love: ",
+  "Budget: ",
+].join("\n");
+
+const EARLY_MESSAGE = "Hi Selvora! I saw you're just getting started — I'd love to hear about your first-customer offers. I'm looking for: ";
+
+const PERKS = [
+  { icon: Gift, title: "The best deals", body: "First-customer offers you won't see later." },
+  { icon: HeartHandshake, title: "Extra attention", body: "Daylight photos, videos and as many questions as you like." },
+  { icon: MessageCircleHeart, title: "A direct line", body: "Talk to the people behind every piece, not a call centre." },
+];
+
 export function About() {
   const { media } = useCatalog();
   const designer = bySlot(media, "designer")[0];
@@ -140,48 +157,124 @@ export function About() {
 
   return (
     <>
+      {/* Hero */}
       <section className="container-page pt-8 md:pt-14">
-        <div className="grid items-end gap-8 md:grid-cols-[1.2fr_1fr]">
-          <div>
-            <p className="mb-3 flex items-center gap-2 text-[0.82rem] font-medium uppercase tracking-[0.2em] text-madder">
-              <span aria-hidden className="inline-block size-1.5 rotate-45 bg-zari" /> Our story
-            </p>
-            <h1 className="text-[2.6rem] leading-[1.05] text-balance md:text-[4rem]">
-              Hello, we&rsquo;re <em className="text-madder">Selvora</em>.
-            </h1>
-          </div>
-          <p className="text-lg text-muted-foreground md:pb-2">
-            The name comes from <strong className="font-semibold text-ink">selvedge</strong> — the woven edge that keeps a fabric from unravelling. That&rsquo;s what we want to be for the craft: the edge that holds it together.
-          </p>
-        </div>
+        <p className="mb-3 flex items-center gap-2 text-[0.82rem] font-medium uppercase tracking-[0.2em] text-madder">
+          <span aria-hidden className="inline-block size-1.5 rotate-45 bg-zari" /> About Selvora
+        </p>
+        <h1 className="max-w-3xl text-[2.6rem] leading-[1.05] text-balance md:text-[4.2rem]" style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}>
+          Pieces worth <em className="text-madder">searching for.</em>
+        </h1>
       </section>
 
-      <section className="container-page mt-10 grid gap-10 md:mt-16 md:grid-cols-2 md:gap-14">
+      {/* Story */}
+      <section className="container-page mt-10 grid gap-10 md:mt-14 md:grid-cols-2 md:gap-14">
         {designer && (
           <figure>
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
               <Image src={designer.url} alt={designer.alt} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
             </div>
-            <figcaption className="mt-3 text-muted-foreground">{site.designer.name} — {site.designer.role}</figcaption>
           </figure>
         )}
-        <div className="space-y-5 text-lg leading-relaxed md:pt-6">
+        <div className="space-y-5 text-lg leading-relaxed text-pretty md:pt-6">
           {site.story.map((p) => <p key={p}>{p}</p>)}
-          <blockquote className="border-l-2 border-zari pl-5 font-display text-2xl italic">&ldquo;{site.designer.quote}&rdquo;</blockquote>
-          <ul className="grid gap-3 pt-2 sm:grid-cols-2">
-            {[
-              ["Straight from weavers", "No middlemen, fair and on-time payment."],
-              ["Real photos, always", "Ask for daylight photos or a video before you decide."],
-              ["Help that's human", "Fit, draping, gifting — just message us."],
-              ["Packed by hand", "In Hyderabad, with a note about who made your piece."],
-            ].map(([t, d]) => (
-              <li key={t} className="rounded-xl bg-muted p-4">
-                <p className="font-semibold">{t}</p>
-                <p className="text-[0.95rem] text-muted-foreground">{d}</p>
-              </li>
-            ))}
-          </ul>
+          <p className="font-display text-2xl italic text-madder">Every piece on this site was chosen by us, for you.</p>
         </div>
+      </section>
+
+      {/* Just getting started — early customer perks */}
+      <section aria-labelledby="early-title" className="container-page mt-16 md:mt-24">
+        <div className="pallu rounded-2xl p-1.5">
+          <div className="grid gap-8 rounded-xl bg-background p-6 md:grid-cols-[1.2fr_1fr] md:items-center md:p-10">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full bg-madder px-3 py-1 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-primary-foreground">
+                <Sparkles className="size-4" aria-hidden /> New boutique
+              </p>
+              <h2 id="early-title" className="mt-4 scroll-mt-32 text-[2rem] text-balance md:text-[2.8rem]">We&rsquo;re just getting started</h2>
+              <p className="mt-2 font-display text-xl italic text-madder">Selvora is new, and that&rsquo;s your advantage.</p>
+              <p className="mt-4 text-lg text-muted-foreground text-pretty">
+                As a young brand, we&rsquo;re building our name one customer at a time. So our first customers get our best. Message us, tell us what you&rsquo;re looking for, and let&rsquo;s work out something that makes you happy.
+              </p>
+            </div>
+            <div>
+              <ul className="space-y-3">
+                {PERKS.map(({ icon: Icon, title, body }) => (
+                  <li key={title} className="flex gap-3 rounded-xl bg-muted p-4">
+                    <Icon className="mt-0.5 size-5 shrink-0 text-madder" aria-hidden />
+                    <span>
+                      <span className="block font-semibold">{title}</span>
+                      <span className="block text-[0.95rem] text-muted-foreground">{body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <WhatsAppButton source="contact" className="mt-5 w-full" message={EARLY_MESSAGE}>
+                Ask about first-customer offers
+              </WhatsAppButton>
+              <p className="mt-3 text-center text-[0.95rem] text-muted-foreground">Be one of the first to wear Selvora, and be part of how we grow.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What you can count on */}
+      <section aria-labelledby="promise-title" className="container-page mt-16 md:mt-24">
+        <SectionHeading id="promise-title" eyebrow="Our promise" title="What you can count on" />
+        <ul className="grid gap-4 md:grid-cols-3">
+          {site.promises.map((p, i) => (
+            <li key={p.title} className="relative overflow-hidden rounded-2xl border bg-card p-6">
+              <span aria-hidden className="font-display text-5xl italic text-zari/70">0{i + 1}</span>
+              <h3 className="mt-3 text-2xl">{p.title}</h3>
+              <p className="mt-2 text-[1.02rem] text-muted-foreground">{p.body}</p>
+              <div className="selvedge-thin absolute inset-x-0 bottom-0" aria-hidden />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Personal styling session */}
+      <section aria-labelledby="styling-title" className="mt-16 bg-ink py-14 text-ivory md:mt-24 md:py-20">
+        <div className="container-page grid gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="text-[0.8rem] uppercase tracking-[0.2em] text-zari">Your personal styling session</p>
+            <h2 id="styling-title" className="mt-3 text-[2.2rem] text-balance md:text-[3rem]">Not sure what to pick? Don&rsquo;t scroll alone.</h2>
+            <p className="mt-5 text-lg text-ivory/85 text-pretty">
+              Reach out to us for a personalised session, and we&rsquo;ll help you choose the right saree or dress for you. Tell us the occasion, your style, your colours, and your budget, and we&rsquo;ll shortlist pieces that suit you.
+            </p>
+            <p className="mt-4 text-lg text-ivory/85">No pressure, no pushy sales. Just honest advice from people who&rsquo;ve seen every piece up close.</p>
+          </div>
+          <div className="rounded-2xl bg-ivory/5 p-6 ring-1 ring-ivory/10">
+            <p className="font-medium">Wedding, festive, office, or a gift for someone special — we&rsquo;re happy to help with all of it.</p>
+            <ol className="mt-5 space-y-3">
+              {["Tell us the occasion and your budget", "Share your style and favourite colours", "Get a shortlist of pieces that suit you"].map((step, i) => (
+                <li key={step} className="flex items-center gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-zari font-display text-lg text-ink">{i + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <WhatsAppButton source="contact" className="mt-6 w-full" message={STYLING_MESSAGE}>
+              Book your session on WhatsApp
+            </WhatsAppButton>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Selvora */}
+      <section aria-labelledby="why-title" className="container-page mt-16 text-center md:mt-24">
+        <p className="flex items-center justify-center gap-2 text-[0.82rem] font-medium uppercase tracking-[0.2em] text-madder">
+          <span aria-hidden className="inline-block size-1.5 rotate-45 bg-zari" /> Why Selvora
+        </p>
+        <p className="mx-auto mt-5 max-w-3xl text-xl leading-relaxed text-pretty md:text-2xl">
+          An outfit isn&rsquo;t just something you wear. It&rsquo;s the one people ask about, the one you remember, the one that gets passed down. We want yours to be that one.
+        </p>
+        <Selvedge className="mx-auto my-8 max-w-xs" />
+        <h2 id="why-title" className="text-[2.4rem] italic text-madder md:text-[3.6rem]" style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}>
+          Wear something no one else has.
+        </h2>
+        <Link href="/shop" className={cn(buttonVariants({ size: "xl" }), "mt-8")}>
+          Explore the collection <ArrowRight aria-hidden />
+        </Link>
       </section>
 
       {process.length > 0 && (

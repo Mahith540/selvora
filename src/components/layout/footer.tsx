@@ -15,7 +15,7 @@ export function Footer() {
           <Logo tone="ivory" />
           <p className="mt-4 max-w-xs font-display text-xl italic text-ivory">{site.tagline}</p>
           <p className="mt-3 max-w-sm text-[0.95rem] text-ivory/70">
-            Handwoven sarees and small-batch dresses, from weaver families to you. Based in {site.city}, shipping across India.
+            Authentic, hard-to-find sarees and dresses, chosen by us for you. Based in {site.city}, shipping across India.
           </p>
         </div>
         <FooterCol title="Shop">

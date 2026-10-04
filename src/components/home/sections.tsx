@@ -28,7 +28,7 @@ export function Hero() {
         <div className="order-2 md:order-1">
           <p className="mb-4 flex items-center gap-2 text-[0.82rem] font-medium uppercase tracking-[0.2em] text-madder">
             <span aria-hidden className="inline-block size-1.5 rotate-45 bg-zari" />
-            Hyderabad · Since our grandmother&rsquo;s trunk
+            Hyderabad · Pieces worth searching for
           </p>
           <h1 id="hero-title" className="text-[2.6rem] leading-[1.04] text-balance sm:text-[3.4rem] lg:text-[4.4rem]" style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}>
             Woven stories, <em className="text-madder">worn by you.</em>
@@ -207,11 +207,11 @@ export function WeaverBanner() {
                 {banner.caption}
               </h2>
               <p className="text-ivory/80 md:text-lg">
-                We buy directly from weavers and pay on time, every time. When your saree arrives, it comes with a card telling you whose hands made it — and roughly how many days it took.
+                We research, travel and dig through weaving towns, small workshops and hidden markets. If a piece doesn&rsquo;t pass our eye for quality, craftsmanship and authenticity, it doesn&rsquo;t make it to Selvora.
               </p>
               {banner.link && (
                 <Link href={banner.link} className={cn(buttonVariants({ size: "xl" }), "w-fit bg-ivory text-ink hover:bg-ivory/90")}>
-                  Meet our weavers <ArrowRight aria-hidden />
+                  Read our story <ArrowRight aria-hidden />
                 </Link>
               )}
             </div>

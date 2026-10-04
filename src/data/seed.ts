@@ -375,7 +375,7 @@ export const seedProducts: SeedProduct[] = [
     price: 58500,
     description: "Wine-magenta Banarasi with an all-over silver-gold jaal. Made for the pheras.",
     fabric: "Katan silk, real zari jaal",
-    fabricStory: "An all-over jaal (net) pattern takes a master weaver and an assistant nearly 45 days. Every saree comes with the weaver's name.",
+    fabricStory: "An all-over jaal (net) pattern takes a master weaver and an assistant nearly 45 days.",
     care: silkCare,
     styling: "Polki or kundan, a matching dupatta over the head, and a deep-maroon velvet blouse.",
     draping: "For bridal, use the Seedha pallu or a pinned-over-head drape: pleat the pallu, bring it over the right shoulder to the front, and pin the end of the dupatta at the crown.",
@@ -660,14 +660,14 @@ export const seedTestimonials = [
   { name: "Ananya K.", location: "Bengaluru", quote: "Wasn't sure about my size so they literally checked measurements on a call. The anarkali fits like it was made for me.", photo: IMG.happyCustomer, product: "ivory-chikankari-anarkali" },
   { name: "Divya & friends", location: "Secunderabad", quote: "We ordered matching sarees for my sister's wedding — eight of us, different budgets. They made it so easy.", photo: IMG.friends, product: null },
   { name: "Meera S.", location: "Pune", quote: "The Pochampally ikkat is now my office uniform. Already ordered two more colours.", photo: IMG.smileEthnic, product: "indigo-pochampally-ikkat" },
-  { name: "Sravani P.", location: "Hyderabad", quote: "They sent the weaver's name with my bridal saree. That's when I knew this was different.", photo: IMG.wineBridal3, product: "wine-banarasi-bridal" },
+  { name: "Sravani P.", location: "Hyderabad", quote: "They sent me close-up videos of the zari before I decided. That's when I knew this was different.", photo: IMG.wineBridal3, product: "wine-banarasi-bridal" },
 ];
 
 export const seedMedia = [
   { slot: "hero", id: IMG.pinkBridal, alt: "Woman in a rani pink Kanjivaram saree between trees", caption: "The Wedding Edit", link: "/shop?occasion=wedding" },
   { slot: "hero", id: IMG.voileDress, alt: "Woman in a white cotton dress twirling outdoors", caption: "Summer whites", link: "/shop/dresses" },
   { slot: "hero", id: IMG.sageSilk, alt: "Close portrait in a sage silk saree", caption: "Quiet luxe", link: "/shop?occasion=quiet-luxe" },
-  { slot: "banner", id: IMG.ikatLoom, alt: "Weaver at a Pochampally ikat loom", caption: "Every saree has a weaver's name. We tell you theirs.", link: "/about" },
+  { slot: "banner", id: IMG.ikatLoom, alt: "Weaver at a Pochampally ikat loom", caption: "We go looking, so you don't have to.", link: "/about" },
   { slot: "process", id: IMG.spinning, alt: "Woman spinning yarn on a charkha", caption: "Yarn, spun by hand", link: null },
   { slot: "process", id: IMG.ikatLoom, alt: "Ikat pattern taking shape on the loom", caption: "Ikat, tied and dyed before weaving", link: null },
   { slot: "process", id: IMG.loomClose, alt: "A saree border being woven on a wooden loom", caption: "The border, thread by thread", link: null },
