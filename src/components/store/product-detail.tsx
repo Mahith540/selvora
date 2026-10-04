@@ -260,7 +260,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <ul className="mt-6 grid gap-3 rounded-xl bg-muted p-4 text-[0.95rem] sm:grid-cols-3 sm:p-5">
+            <ul className="mt-6 grid gap-3 rounded-xl bg-muted p-4 text-[0.95rem] sm:p-5 xl:grid-cols-3">
               <li className="flex items-start gap-2"><MessageCircleHeart className="mt-0.5 size-5 shrink-0 text-madder" aria-hidden />Real daylight photos on request</li>
               <li className="flex items-start gap-2"><Truck className="mt-0.5 size-5 shrink-0 text-madder" aria-hidden />Ships across India, packed by hand</li>
               <li className="flex items-start gap-2"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-madder" aria-hidden />Confirm before you pay — no surprises</li>
