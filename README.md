@@ -24,8 +24,8 @@ Without Supabase keys the store still runs on the **built-in demo catalog** (`sr
 | `NEXT_PUBLIC_SITE_URL` | public | Your live URL — used in WhatsApp links, sitemap and social previews |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | Boutique number, digits only with country code (`919542130703`) |
 | `NEXT_PUBLIC_SUPABASE_URL` | public | Supabase → Project Settings → API |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Supabase → Project Settings → API (`anon`/publishable key; safe in the browser, protected by RLS) |
-| `SUPABASE_SERVICE_ROLE_KEY` | **secret** | Server only. Used for login rate limiting and the seed scripts. Never expose it |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | public | Supabase → Project Settings → API Keys (`sb_publishable_…`; safe in the browser, protected by RLS). Legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` also works |
+| `SUPABASE_SERVICE_ROLE_KEY` | **secret** | The `sb_secret_…` key (or legacy `service_role`). Server only. Used for login rate limiting and the seed scripts. Never expose it |
 | `ADMIN_EMAIL` | **secret** | The one admin login (used only by `npm run seed:admin`) |
 | `ADMIN_PASSWORD` | **secret** | 12+ characters, upper + lower case + a number |
 | `PAYMENT_PROVIDER` | server | `disabled` (default). See *Payments* below |
@@ -96,7 +96,7 @@ npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 ```
 
 Set the public variables for the build in `.env.production` (git-ignored) or your CI:
-`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 
 ```bash
 npm run deploy        # builds with OpenNext and deploys → https://selvora.<you>.workers.dev

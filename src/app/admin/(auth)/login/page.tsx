@@ -26,7 +26,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
               <div className="mt-4 space-y-3 text-[0.95rem] text-muted-foreground">
                 <p>Supabase isn&rsquo;t connected yet, so there&rsquo;s nothing to sign in to.</p>
                 <p>
-                  Add <code className="rounded bg-muted px-1">NEXT_PUBLIC_SUPABASE_URL</code>, <code className="rounded bg-muted px-1">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> and{" "}
+                  Add <code className="rounded bg-muted px-1">NEXT_PUBLIC_SUPABASE_URL</code>, <code className="rounded bg-muted px-1">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> and{" "}
                   <code className="rounded bg-muted px-1">SUPABASE_SERVICE_ROLE_KEY</code> to <code className="rounded bg-muted px-1">.env.local</code>, run the SQL migration, then{" "}
                   <code className="rounded bg-muted px-1">npm run seed:admin</code>. See the README.
                 </p>
