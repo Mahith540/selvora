@@ -4,7 +4,7 @@ import type { Catalog, Category, Occasion, Product, SiteMedia, Testimonial } fro
 /* Row shapes as stored in Postgres (snake_case). */
 interface CategoryRow { id: string; parent_id: string | null; name: string; slug: string; description: string | null; image: string | null; sort: number; is_active: boolean }
 interface OccasionRow { id: string; name: string; slug: string; kind: "occasion" | "mood"; blurb: string | null; image: string | null; sort: number }
-interface ImageRow { id: string; url: string; url_md: string | null; url_sm: string | null; alt: string | null; sort: number; is_cover: boolean }
+interface ImageRow { id: string; storage_path?: string | null; url: string; url_md: string | null; url_sm: string | null; alt: string | null; sort: number; is_cover: boolean }
 interface VariantRow { id: string; colour: string | null; colour_hex: string | null; size: string | null; stock_status: Product["stockStatus"] }
 export interface ProductRow {
   id: string; slug: string; name: string; category_id: string; price: number; compare_at_price: number | null;
@@ -14,7 +14,7 @@ export interface ProductRow {
   product_images?: ImageRow[]; product_variants?: VariantRow[]; product_occasions?: { occasion_id: string }[];
 }
 interface TestimonialRow { id: string; name: string; location: string | null; quote: string; photo: string | null; product_id: string | null; is_published: boolean; sort: number }
-interface MediaRow { id: string; slot: SiteMedia["slot"]; url: string; alt: string | null; caption: string | null; link: string | null; sort: number }
+interface MediaRow { id: string; slot: SiteMedia["slot"]; url: string; storage_path?: string | null; alt: string | null; caption: string | null; link: string | null; sort: number }
 
 export const PRODUCT_SELECT = "*, product_images(*), product_variants(*), product_occasions(occasion_id)";
 
@@ -46,7 +46,7 @@ export function mapProduct(r: ProductRow): Product {
     tags: r.tags ?? [],
     occasionIds: (r.product_occasions ?? []).map((o) => o.occasion_id),
     images: (r.product_images ?? [])
-      .map((i) => ({ id: i.id, url: i.url, urlMd: i.url_md, urlSm: i.url_sm, alt: i.alt ?? r.name, sort: i.sort, isCover: i.is_cover }))
+      .map((i) => ({ id: i.id, url: i.url, urlMd: i.url_md, urlSm: i.url_sm, alt: i.alt ?? r.name, sort: i.sort, isCover: i.is_cover, storagePath: i.storage_path ?? null }))
       .sort((a, b) => Number(b.isCover) - Number(a.isCover) || a.sort - b.sort),
     variants: (r.product_variants ?? []).map((v) => ({
       id: v.id, colour: v.colour, colourHex: v.colour_hex, size: v.size, stockStatus: v.stock_status,
@@ -61,7 +61,7 @@ const mapTestimonial = (r: TestimonialRow): Testimonial => ({
 });
 
 const mapMedia = (r: MediaRow): SiteMedia => ({
-  id: r.id, slot: r.slot, url: r.url, alt: r.alt ?? "", caption: r.caption, link: r.link, sort: r.sort,
+  id: r.id, slot: r.slot, url: r.url, alt: r.alt ?? "", caption: r.caption, link: r.link, sort: r.sort, storagePath: r.storage_path ?? null,
 });
 
 /**

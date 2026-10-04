@@ -38,3 +38,14 @@ export function slugify(s: string) {
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 }
+
+/** Moves item at `index` by `delta` and rewrites `sort` = position for the whole list. */
+export function reorder(table: string, ids: string[], index: number, delta: number) {
+  const j = index + delta;
+  if (j < 0 || j >= ids.length) return;
+  const next = [...ids];
+  [next[index], next[j]] = [next[j], next[index]];
+  return mutate("Order updated", (sb) =>
+    Promise.all(next.map((id, sort) => sb.from(table).update({ sort }).eq("id", id))).then((r) => r.find((x) => x.error) ?? r[0]),
+  );
+}

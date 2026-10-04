@@ -29,6 +29,7 @@ export interface ProductImage {
   alt: string;
   sort: number;
   isCover: boolean;
+  storagePath?: string | null; // admin only: base path in the media bucket
 }
 
 export interface ProductVariant {
@@ -84,6 +85,7 @@ export interface SiteMedia {
   caption: string | null;
   link: string | null;
   sort: number;
+  storagePath?: string | null;
 }
 
 export interface Catalog {
