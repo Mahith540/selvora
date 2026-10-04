@@ -7,6 +7,8 @@ import type { Catalog } from "@/lib/types";
 
 const CatalogContext = createContext<Catalog | null>(null);
 
+const STALE_MS = 60_000;
+
 const LIVE_TABLES = [
   "products",
   "product_images",
@@ -50,6 +52,9 @@ export function CatalogProvider({ initial, children }: { initial: Catalog; child
       }, 400);
     };
 
+    // Cached HTML can be minutes old — catch up once if so.
+    if (Date.now() - new Date(initial.generatedAt).getTime() > STALE_MS) refresh();
+
     const channel = sb.channel("catalog-live");
     LIVE_TABLES.forEach((table) => channel.on("postgres_changes", { event: "*", schema: "public", table }, refresh));
     channel.subscribe();
@@ -63,6 +68,7 @@ export function CatalogProvider({ initial, children }: { initial: Catalog; child
       if (timer.current) clearTimeout(timer.current);
       sb.removeChannel(channel);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- subscribe once; `initial` only seeds the staleness check
   }, []);
 
   return <CatalogContext.Provider value={catalog}>{children}</CatalogContext.Provider>;

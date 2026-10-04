@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Selvora — boutique storefront + portfolio
 
-## Getting Started
+Handwoven sarees and dresses from Hyderabad. Customers browse, then **order on WhatsApp** with a prefilled message. A private **Studio** (`/admin`) lets the owner manage products, photos, categories and the homepage. Every change shows up on open storefront tabs **live**.
 
-First, run the development server:
+- **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind v4 · shadcn/ui (Base UI) · Zustand · Supabase (Postgres, Auth, Realtime, Storage) · Cloudflare Workers via OpenNext
+- **Cost:** ₹0 to run on the Supabase free plan + Cloudflare Workers free plan
+
+---
+
+## 1. Quick start (local)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local      # then fill it in (see below)
+npm run dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Supabase keys the store still runs on the **built-in demo catalog** (`src/data/seed.ts`). The admin area shows setup instructions until Supabase is connected.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 2. Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Where | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | public | Your live URL — used in WhatsApp links, sitemap and social previews |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | Boutique number, digits only with country code (`919542130703`) |
+| `NEXT_PUBLIC_SUPABASE_URL` | public | Supabase → Project Settings → API |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Supabase → Project Settings → API (`anon`/publishable key; safe in the browser, protected by RLS) |
+| `SUPABASE_SERVICE_ROLE_KEY` | **secret** | Server only. Used for login rate limiting and the seed scripts. Never expose it |
+| `ADMIN_EMAIL` | **secret** | The one admin login (used only by `npm run seed:admin`) |
+| `ADMIN_PASSWORD` | **secret** | 12+ characters, upper + lower case + a number |
+| `PAYMENT_PROVIDER` | server | `disabled` (default). See *Payments* below |
 
-## Learn More
+`.env.local` is git-ignored. Never commit real keys or passwords.
 
-To learn more about Next.js, take a look at the following resources:
+## 3. Supabase setup (one time)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a project at [supabase.com](https://supabase.com) (region: **Mumbai**).
+2. **SQL Editor → New query** → paste all of [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) → **Run**.
+   This creates the tables, Row-Level Security policies, the public `media` storage bucket and the Realtime publication.
+3. **Authentication → Sign In / Providers → Email** → turn **off** “Allow new users to sign up”.
+4. Put the 3 Supabase values + `ADMIN_EMAIL` / `ADMIN_PASSWORD` into `.env.local`.
+5. Create the admin and load the demo catalog:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run seed:admin       # creates/updates the single admin account
+npm run seed:catalog     # optional: loads the demo products (re-runnable)
+```
 
-## Deploy on Vercel
+Sign in at **`/admin/login`** (it isn't linked anywhere on the public site).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Changing the admin password
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Edit `ADMIN_PASSWORD` in `.env.local`, then run `npm run seed:admin` again. It updates the existing account.
+Changing `ADMIN_EMAIL` and re-running makes the new email the **only** admin; the old account loses access immediately.
+
+### How admin access is locked down
+
+1. **Middleware** (`src/middleware.ts`) redirects anyone who isn't the admin away from `/admin/*`.
+2. **Server check**: every admin page calls `requireAdmin()` (`src/lib/admin/auth.ts`).
+3. **Database (RLS)**: every write policy requires `is_admin()`, which checks the single-row `admin_users` table. A unique index makes a second admin row impossible. Even a valid login for another user can't change anything.
+4. **No sign-up route** exists, and sign-ups are disabled in Supabase.
+5. **Login rate limit**: 5 failed attempts per IP / 10 per email per 15 minutes (`login_attempts` table, service role only).
+
+## 4. How it works
+
+| Feature | Where |
+|---|---|
+| WhatsApp messages (product, bag, general) | `src/lib/whatsapp/index.ts` |
+| Enquiry + view tracking (feeds the live dashboard) | `src/lib/whatsapp/track.ts`, `enquiry_events`, `increment_product_view()` |
+| Live storefront (prices, stock, new products, photos) | `src/components/store/catalog-provider.tsx` subscribes to Supabase Realtime and refetches |
+| Image uploads | `src/lib/admin/upload.ts`: compressed in the browser into 480 / 960 / 1600px WebP |
+| Image delivery on any host | `src/lib/image-loader.ts` (no paid image optimisation needed) |
+| Categories (editable in Studio) | `categories` table, sub-categories via `parent_id` |
+| Payments (not enabled) | `src/lib/payments/index.ts`: `PaymentProvider` interface + disabled stub |
+| Brand copy (story, designer, hours, Instagram) | `src/config/site.ts` |
+
+The full public catalog is loaded once and filtered in the browser. Filters are instant and live updates are trivial. This works comfortably up to a few thousand products.
+
+### Adding a payment gateway later (e.g. Razorpay)
+
+1. Create `src/lib/payments/razorpay.ts` implementing `PaymentProvider`.
+2. Register it in `providers` in `src/lib/payments/index.ts`.
+3. Set `PAYMENT_PROVIDER=razorpay` and the gateway keys. The UI checks `getPaymentProvider().isEnabled`.
+
+## 5. Deploy to Cloudflare (free)
+
+```bash
+npx wrangler login                                  # opens the browser once
+npx wrangler kv namespace create selvora-cache      # copy the id it prints
+```
+
+Paste that id into **both** `REPLACE_WITH_KV_ID` entries in `wrangler.jsonc`. Then add the secrets:
+
+```bash
+npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+```
+
+Set the public variables for the build in `.env.production` (git-ignored) or your CI:
+`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+
+```bash
+npm run deploy        # builds with OpenNext and deploys → https://selvora.<you>.workers.dev
+npm run preview       # same build, run locally in the Workers runtime
+```
+
+Cloudflare's free plan allows 100,000 requests/day. The compressed Worker is ~2.3 MB (limit 3 MB).
+
+### Moving to your own domain later
+
+1. Buy the domain (Cloudflare Registrar sells at cost, or use any .in/.com registrar and point its nameservers to Cloudflare).
+2. Cloudflare dashboard → Workers → `selvora` → **Settings → Domains & Routes → Add custom domain**.
+3. Update `NEXT_PUBLIC_SITE_URL` to `https://yourdomain.com` and redeploy.
+4. Supabase → Authentication → URL Configuration → set the **Site URL** to the new domain.
+
+WhatsApp links, the sitemap, canonical URLs and social previews all follow `NEXT_PUBLIC_SITE_URL`. No code changes are needed.
+
+### Keeping the free Supabase project awake
+
+Free Supabase projects pause after 7 days with no traffic. Normal shop traffic keeps it awake. For quiet periods, the included GitHub Action (`.github/workflows/keepalive.yml`) pings the API daily. Add `SUPABASE_URL` and `SUPABASE_ANON_KEY` as repository secrets to enable it.
+
+## 6. Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server |
+| `npm run build` | Next.js production build |
+| `npm run typecheck` / `npm run lint` | Type check / lint |
+| `npm run seed:admin` | Create or update the single admin |
+| `npm run seed:catalog` (`-- --reset`) | Load demo catalog (or wipe and reload) |
+| `npm run preview` / `npm run deploy` | Cloudflare build: local preview / deploy |

@@ -89,6 +89,8 @@ export interface SiteMedia {
 }
 
 export interface Catalog {
+  /** ISO time this snapshot was read — lets the browser refresh stale cached HTML. */
+  generatedAt: string;
   categories: Category[];
   occasions: Occasion[];
   products: Product[];

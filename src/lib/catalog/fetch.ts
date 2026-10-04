@@ -82,6 +82,7 @@ export async function fetchCatalog(sb: SupabaseClient): Promise<Catalog> {
   if (err) throw new Error(`Catalog fetch failed: ${err.message}`);
 
   return {
+    generatedAt: new Date().toISOString(),
     categories: (cats.data as CategoryRow[]).map(mapCategory),
     occasions: (occ.data as OccasionRow[]).map(mapOccasion),
     products: (prods.data as ProductRow[]).map(mapProduct),

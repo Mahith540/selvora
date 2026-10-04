@@ -93,5 +93,5 @@ export function buildSeedCatalog(now = Date.now()): Catalog {
     sort: i,
   }));
 
-  return { categories, occasions, products, testimonials, media };
+  return { generatedAt: new Date(now).toISOString(), categories, occasions, products, testimonials, media };
 }
