@@ -1,26 +1,193 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/*
+ * Selvora design tokens
+ * ---------------------
+ * Ivory + ink neutrals, ONE accent (madder red, the colour of a classic
+ * saree border) and "zari" gold used only inside the woven selvedge motif.
+ * All text/background pairs below meet WCAG AA (4.5:1+) on ivory.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-display: var(--font-display);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* brand names, for readability in components */
+  --color-ivory: var(--background);
+  --color-ink: var(--foreground);
+  --color-madder: var(--primary);
+  --color-madder-deep: var(--madder-deep);
+  --color-zari: var(--zari);
+  --color-sand: var(--sand);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-whatsapp: var(--whatsapp);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #faf6ef;
+  --foreground: #221b17;
+  --card: #fffdf9;
+  --card-foreground: #221b17;
+  --popover: #fffdf9;
+  --popover-foreground: #221b17;
+  --primary: #8e2b36;
+  --primary-foreground: #fffdf9;
+  --madder-deep: #6f1f29;
+  --secondary: #f1e9dc;
+  --secondary-foreground: #221b17;
+  --muted: #f1e9dc;
+  --muted-foreground: #62564c;
+  --accent: #f4e4dc;
+  --accent-foreground: #6f1f29;
+  --destructive: #b42318;
+  --border: #e3d7c6;
+  --input: #d6c8b4;
+  --ring: #8e2b36;
+  --zari: #b08a3e;
+  --sand: #ede3d3;
+  --success: #2f6b3f;
+  --warning: #8a5a00;
+  --whatsapp: #1f7a4a;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1rem; /* 16px minimum body */
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    font-weight: 450;
+    font-variation-settings: "SOFT" 50, "opsz" 72;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* ------------------------------------------------------------------
+ * Signature: the selvedge — the woven edge of a saree.
+ * A thin zari line, a row of tiny ikat diamonds, another zari line.
+ * Used on section dividers, card bases, the sticky bar and footer.
+ * ------------------------------------------------------------------ */
+@utility selvedge {
+  height: 14px;
+  background-image:
+    linear-gradient(var(--zari), var(--zari)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Cpath d='M8 3.5 11.5 7 8 10.5 4.5 7Z' fill='%238e2b36'/%3E%3Cpath d='M0 7h3M13 7h3' stroke='%23b08a3e' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(var(--zari), var(--zari));
+  background-size: 100% 1px, 16px 14px, 100% 1px;
+  background-position: top left, center left, bottom left;
+  background-repeat: no-repeat, repeat-x, no-repeat;
+}
+
+@utility selvedge-thin {
+  height: 6px;
+  background-image:
+    linear-gradient(var(--zari), var(--zari)),
+    linear-gradient(90deg, var(--primary) 0 8px, transparent 8px 12px),
+    linear-gradient(var(--zari), var(--zari));
+  background-size: 100% 1px, 12px 2px, 100% 1px;
+  background-position: top left, center left, bottom left;
+  background-repeat: no-repeat, repeat-x, no-repeat;
+}
+
+/* The pallu band: a taller border used on hero + footer */
+@utility pallu {
+  background-color: var(--madder-deep);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23b08a3e' stroke-width='1' opacity='.55'%3E%3Cpath d='M14 4 24 14 14 24 4 14Z'/%3E%3Cpath d='M14 9 19 14 14 19 9 14Z'/%3E%3C/g%3E%3Ccircle cx='14' cy='14' r='1.4' fill='%23b08a3e' opacity='.8'/%3E%3C/svg%3E");
+  background-size: 28px 28px;
+}
+
+/* Hand-tag price label (like a boutique swing tag) */
+@utility swing-tag {
+  position: relative;
+  padding: 0.2rem 0.65rem 0.2rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+}
+
+@utility skeleton-shimmer {
+  background: linear-gradient(90deg, var(--muted) 0%, #f7f1e7 50%, var(--muted) 100%);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
 }
