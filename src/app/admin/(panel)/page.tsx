@@ -72,19 +72,28 @@ export default function Dashboard() {
       .gte("day", sinceDay)
       .then(({ data }) => data && setViews(data));
 
-    const channel = sb
-      .channel("admin-enquiries")
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "enquiry_events" }, (payload) => {
-        setEnquiries((e) => [payload.new as Enquiry, ...e]);
-        setFlash(true);
-        setTimeout(() => setFlash(false), 1600);
-      })
-      .subscribe((status) => setLive(status === "SUBSCRIBED"));
+    // Enquiries are admin-only (RLS), so the realtime socket must carry the
+    // admin's token *before* subscribing — otherwise it joins as anonymous.
+    let channel: ReturnType<typeof sb.channel> | null = null;
+    let cancelled = false;
+    void sb.auth.getSession().then(async ({ data }) => {
+      if (cancelled) return;
+      if (data.session) await sb.realtime.setAuth(data.session.access_token);
+      channel = sb
+        .channel("admin-enquiries")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "enquiry_events" }, (payload) => {
+          setEnquiries((e) => [payload.new as Enquiry, ...e]);
+          setFlash(true);
+          setTimeout(() => setFlash(false), 1600);
+        })
+        .subscribe((status) => setLive(status === "SUBSCRIBED"));
+    });
 
     const tick = setInterval(() => setNow(Date.now()), 30_000);
     return () => {
+      cancelled = true;
       clearInterval(tick);
-      sb.removeChannel(channel);
+      if (channel) void sb.removeChannel(channel);
     };
   }, []);
 

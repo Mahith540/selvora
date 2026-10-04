@@ -55,9 +55,17 @@ export function CatalogProvider({ initial, children }: { initial: Catalog; child
     // Cached HTML can be minutes old — catch up once if so.
     if (Date.now() - new Date(initial.generatedAt).getTime() > STALE_MS) refresh();
 
-    const channel = sb.channel("catalog-live");
-    LIVE_TABLES.forEach((table) => channel.on("postgres_changes", { event: "*", schema: "public", table }, refresh));
-    channel.subscribe();
+    // Signed-in admin: give the socket their token first so changes to hidden
+    // (unpublished) rows reach the Studio too. Anonymous shoppers skip this.
+    let channel: ReturnType<typeof sb.channel> | null = null;
+    let cancelled = false;
+    void sb.auth.getSession().then(async ({ data }) => {
+      if (cancelled) return;
+      if (data.session) await sb.realtime.setAuth(data.session.access_token);
+      channel = sb.channel("catalog-live");
+      LIVE_TABLES.forEach((table) => channel!.on("postgres_changes", { event: "*", schema: "public", table }, refresh));
+      channel.subscribe();
+    });
 
     // Catch up after the tab was in the background (mobile browsers drop sockets).
     const onVisible = () => document.visibilityState === "visible" && refresh();
@@ -65,8 +73,9 @@ export function CatalogProvider({ initial, children }: { initial: Catalog; child
 
     return () => {
       document.removeEventListener("visibilitychange", onVisible);
+      cancelled = true;
       if (timer.current) clearTimeout(timer.current);
-      sb.removeChannel(channel);
+      if (channel) void sb.removeChannel(channel);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- subscribe once; `initial` only seeds the staleness check
   }, []);

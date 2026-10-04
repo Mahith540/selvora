@@ -133,8 +133,9 @@ export function ProductForm({ product }: { product?: Product }) {
       const del = sb.from("product_images").delete().eq("product_id", id);
       const { error: delErr } = keepIds.length ? await del.not("id", "in", `(${keepIds.join(",")})`) : await del;
       if (delErr) throw delErr;
+      // Bulk upsert needs identical keys on every row, so new photos get an id up front.
       const imgRows = images.map((img, i) => ({
-        ...(img.id ? { id: img.id } : {}),
+        id: img.id ?? crypto.randomUUID(),
         product_id: id,
         url: img.url,
         url_md: img.urlMd,
