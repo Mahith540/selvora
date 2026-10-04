@@ -43,10 +43,11 @@ export const IMG = {
   spinning: "1739185127141-bb4aa70ad22a",
   loomColour: "1782232396250-4d58fa1bf362",
   spools: "1782232189456-587863eb1bfc",
-  magentaSilk: "1673413349218-ba4de23c2958",
-  paithani: "1583878448938-0de973eec3b9",
-  friends: "1756483488645-5973a1a92e33",
-  maroonLehenga: "1726981448126-c7fc9237cdb5",
+  magentaSilk: "1619516388835-2b60acc4049e",
+  paithani: "1673413349218-ba4de23c2958",
+  friends: "1583878448938-0de973eec3b9",
+  maroonLehenga: "1756483488645-5973a1a92e33",
+  redVeil: "1726981448126-c7fc9237cdb5",
   wineBridal: "1769500801394-ca7dbd6cd433",
   wineBridal2: "1769500809146-953b80aaa98e",
   wineBridal3: "1769500801406-d5abac0429c3",
@@ -60,9 +61,6 @@ export const IMG = {
   goldAnarkali: "1571908599407-cdb918ed83bf",
   happyCustomer: "1706943262459-3ef6ce03305c",
 } as const;
-
-// Note: some Unsplash IDs above were labelled differently from their content
-// at search time; the names reflect what's actually in each photo.
 
 export interface SeedCategory {
   slug: string;
@@ -740,6 +738,7 @@ export const seedMedia = [
   { slot: "lookbook", id: IMG.loomColour, alt: "Weaver at a loom with colourful threads", caption: "At the loom, Pochampally", link: null },
   { slot: "lookbook", id: IMG.velvetGown, alt: "Navy velvet gown in a hotel lobby", caption: "Reception night", link: null },
   { slot: "lookbook", id: IMG.paithani, alt: "Paithani saree with traditional jewellery", caption: "Paithani for Meera's mother", link: null },
+  { slot: "lookbook", id: IMG.redVeil, alt: "Bride lifting a red and gold embroidered veil", caption: "The veil reveal", link: null },
   { slot: "lookbook", id: IMG.threads, alt: "Threads, scissors and measuring tape on a table", caption: "Fittings, the old way", link: null },
   { slot: "gallery", id: IMG.happyCustomer, alt: "Customer smiling in her Selvora outfit", caption: "@ananya.k", link: null },
   { slot: "gallery", id: IMG.friends, alt: "Bridesmaids in pink sarees", caption: "@divya.weds", link: null },
