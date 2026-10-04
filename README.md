@@ -84,32 +84,33 @@ The full public catalog is loaded once and filtered in the browser. Filters are 
 
 ## 5. Deploy to Cloudflare (free)
 
-```bash
-npx wrangler login                                  # opens the browser once
-npx wrangler kv namespace create selvora-cache      # copy the id it prints
-```
+Live at **https://selvora.selvora-boutique.workers.dev**
 
-Paste that id into **both** `REPLACE_WITH_KV_ID` entries in `wrangler.jsonc`. Then add the secrets:
+One-time setup (already done for this project):
 
 ```bash
-npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+npx wrangler login
+npx wrangler kv namespace create selvora-cache          # id goes into wrangler.jsonc (both entries)
+npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY       # stored encrypted in Cloudflare
 ```
 
-Set the public variables for the build in `.env.production` (git-ignored) or your CI:
-`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+Public build values live in **`.env.production`** (committed — it contains no secrets).
+
+Every deploy after that:
 
 ```bash
-npm run deploy        # builds with OpenNext and deploys → https://selvora.<you>.workers.dev
-npm run preview       # same build, run locally in the Workers runtime
+npm run deploy
 ```
 
-Cloudflare's free plan allows 100,000 requests/day. The compressed Worker is ~2.3 MB (limit 3 MB).
+`scripts/deploy.mjs` builds with OpenNext, **moves `.env.local` aside during the build** (OpenNext would otherwise embed every `.env` file in the Worker), scans the output for your real secret values and aborts if any are found, then deploys. `.env.local` is always restored.
+
+`npm run preview` runs the same build locally in the Workers runtime. Cloudflare's free plan allows 100,000 requests/day; the compressed Worker is ~2.3 MB (limit 3 MB).
 
 ### Moving to your own domain later
 
 1. Buy the domain (Cloudflare Registrar sells at cost, or use any .in/.com registrar and point its nameservers to Cloudflare).
 2. Cloudflare dashboard → Workers → `selvora` → **Settings → Domains & Routes → Add custom domain**.
-3. Update `NEXT_PUBLIC_SITE_URL` to `https://yourdomain.com` and redeploy.
+3. Update `NEXT_PUBLIC_SITE_URL` in `.env.production` to `https://yourdomain.com` and run `npm run deploy`.
 4. Supabase → Authentication → URL Configuration → set the **Site URL** to the new domain.
 
 WhatsApp links, the sitemap, canonical URLs and social previews all follow `NEXT_PUBLIC_SITE_URL`. No code changes are needed.
