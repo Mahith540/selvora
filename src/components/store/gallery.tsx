@@ -46,7 +46,7 @@ export function Gallery({ images, name, soldOut }: { images: ProductImage[]; nam
                     fill
                     priority={i === 0}
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    className={cn("object-cover", soldOut && "grayscale-[50%]")}
+                    className={cn("object-contain", soldOut && "grayscale-[50%]")}
                   />
                 </button>
               </div>
