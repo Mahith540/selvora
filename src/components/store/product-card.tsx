@@ -11,6 +11,7 @@ import type { Product } from "@/lib/types";
 import { absoluteUrl, productMessage } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { useHydrated, useShop } from "@/stores/shop";
+import { AiBadge } from "./ai-badge";
 import { StockBadge } from "./stock-badge";
 
 export function ProductCard({
@@ -66,6 +67,7 @@ export function ProductCard({
           )}
         </Link>
 
+        {cover?.isAi && <AiBadge className="absolute bottom-2 left-2" />}
         <div className="pointer-events-none absolute left-2 top-2 flex flex-col items-start gap-1.5">
           {product.stockStatus !== "in_stock" && <StockBadge status={product.stockStatus} />}
           {pct > 0 && !soldOut && (

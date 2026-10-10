@@ -30,6 +30,8 @@ export interface ProductImage {
   sort: number;
   isCover: boolean;
   storagePath?: string | null; // admin only: base path in the media bucket
+  /** Photo uses an AI-generated model — the store shows a "may vary slightly" notice. */
+  isAi?: boolean;
 }
 
 export interface ProductVariant {

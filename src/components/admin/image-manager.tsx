@@ -19,6 +19,7 @@ export interface EditableImage {
   storagePath: string | null;
   alt: string;
   isCover: boolean;
+  isAi?: boolean;
 }
 
 /**
@@ -148,6 +149,7 @@ export function ImageManager({
                   onCover={() => onChange(images.map((x) => ({ ...x, isCover: x.key === img.key })))}
                   onRemove={() => onChange(withCover(images.filter((x) => x.key !== img.key)))}
                   onAlt={(alt) => onChange(images.map((x) => (x.key === img.key ? { ...x, alt } : x)))}
+                  onAi={(isAi) => onChange(images.map((x) => (x.key === img.key ? { ...x, isAi } : x)))}
                 />
               ))}
             </ul>
@@ -166,6 +168,7 @@ function SortableTile({
   onCover,
   onRemove,
   onAlt,
+  onAi,
 }: {
   img: EditableImage;
   index: number;
@@ -174,6 +177,7 @@ function SortableTile({
   onCover: () => void;
   onRemove: () => void;
   onAlt: (alt: string) => void;
+  onAi: (isAi: boolean) => void;
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: img.key });
   return (
@@ -183,6 +187,7 @@ function SortableTile({
         <button type="button" {...attributes} {...listeners} className="absolute left-2 top-2 grid size-10 cursor-grab touch-none place-items-center rounded-lg bg-card/90 shadow active:cursor-grabbing" aria-label={`Drag to reorder photo ${index + 1}`}>
           <GripVertical className="size-5" />
         </button>
+        {img.isAi && <span className="absolute bottom-2 left-2 rounded-full bg-ink/80 px-2 py-0.5 text-xs font-semibold text-ivory">AI model</span>}
         {img.isCover ? (
           <span className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-madder px-2.5 py-1 text-xs font-semibold text-primary-foreground">
             <Star className="size-3.5 fill-current" aria-hidden /> Cover
@@ -207,6 +212,11 @@ function SortableTile({
       <label className="block px-2 pb-2">
         <span className="sr-only">Alt text for photo {index + 1}</span>
         <input value={img.alt} onChange={(e) => onAlt(e.target.value)} placeholder="Describe the photo" className="h-9 w-full rounded-md border bg-background px-2 text-sm" />
+      </label>
+      <label className="flex min-h-10 cursor-pointer items-center gap-2 border-t px-2 text-sm">
+        <input type="checkbox" checked={Boolean(img.isAi)} onChange={(e) => onAi(e.target.checked)} className="size-4 accent-[var(--primary)]" />
+        AI model photo
+        <span className="text-muted-foreground">(shows a notice)</span>
       </label>
     </li>
   );

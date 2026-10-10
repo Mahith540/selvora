@@ -46,7 +46,7 @@ export function ProductForm({ product }: { product?: Product }) {
   const [published, setPublished] = useState(product?.isPublished ?? true);
   const [occasionIds, setOccasionIds] = useState<string[]>(product?.occasionIds ?? []);
   const [images, setImages] = useState<EditableImage[]>(
-    product?.images.map((i) => ({ key: i.id, id: i.id, url: i.url, urlMd: i.urlMd, urlSm: i.urlSm, storagePath: i.storagePath ?? null, alt: i.alt, isCover: i.isCover })) ?? [],
+    product?.images.map((i) => ({ key: i.id, id: i.id, url: i.url, urlMd: i.urlMd, urlSm: i.urlSm, storagePath: i.storagePath ?? null, alt: i.alt, isCover: i.isCover, isAi: Boolean(i.isAi) })) ?? [],
   );
   const [colours, setColours] = useState<Colour[]>(() => {
     const m = new Map<string, string>();
@@ -144,6 +144,7 @@ export function ProductForm({ product }: { product?: Product }) {
         alt: img.alt.trim() || name.trim(),
         sort: i,
         is_cover: img.isCover,
+        is_ai: Boolean(img.isAi),
       }));
       const { error: imgErr } = await sb.from("product_images").upsert(imgRows);
       if (imgErr) throw imgErr;

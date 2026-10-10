@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight, Expand, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, Info, X, ZoomIn, ZoomOut } from "lucide-react";
+import { AiBadge } from "./ai-badge";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { ProductImage } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -49,6 +50,7 @@ export function Gallery({ images, name, soldOut }: { images: ProductImage[]; nam
                     className={cn("object-contain", soldOut && "grayscale-[50%]")}
                   />
                 </button>
+                {img.isAi && <AiBadge className="absolute left-3 top-3" />}
               </div>
             ))}
           </div>
@@ -85,11 +87,14 @@ export function Gallery({ images, name, soldOut }: { images: ProductImage[]; nam
                 className={cn("relative block h-20 w-16 overflow-hidden rounded-lg border-2 bg-sand transition", i === index ? "border-ink" : "border-transparent opacity-70 hover:opacity-100")}
               >
                 <Image src={img.urlSm ?? img.url} alt="" fill sizes="64px" className="object-cover" />
+                {img.isAi && <span className="absolute inset-x-0 bottom-0 bg-ink/75 py-0.5 text-center text-[0.6rem] font-semibold text-ivory">AI</span>}
               </button>
             </li>
           ))}
         </ul>
       )}
+
+      {images.some((i) => i.isAi) && <AiNotice current={Boolean(images[index]?.isAi)} />}
 
       <Viewer open={viewer} onOpenChange={setViewer} images={images} index={index} onIndex={go} name={name} />
     </div>
@@ -139,6 +144,11 @@ function Viewer({
             {img && <Image src={img.url} alt={img.alt} fill sizes="100vw" className="object-contain" quality={85} />}
           </div>
         </div>
+        {img?.isAi && (
+          <p className="absolute inset-x-3 top-16 mx-auto max-w-md rounded-lg bg-ink/80 px-3 py-2 text-center text-sm text-ivory backdrop-blur" style={{ top: "max(4.5rem, calc(env(safe-area-inset-top) + 3.75rem))" }}>
+            AI-generated model photo — colour and design may vary slightly from the actual saree.
+          </p>
+        )}
         <div className="absolute right-3 top-3 flex gap-2" style={{ top: "max(0.75rem, env(safe-area-inset-top))" }}>
           <button type="button" onClick={() => setZoom((z) => !z)} className="grid size-12 place-items-center rounded-full bg-ivory/15 backdrop-blur hover:bg-ivory/25" aria-label={zoom ? "Zoom out" : "Zoom in"}>
             {zoom ? <ZoomOut className="size-5" /> : <ZoomIn className="size-5" />}
@@ -160,5 +170,17 @@ function Viewer({
         )}
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** Shown under the gallery whenever a product has AI-model photos. */
+function AiNotice({ current }: { current: boolean }) {
+  return (
+    <p role="note" className={cn("mt-3 flex gap-2.5 rounded-xl border px-3.5 py-3 text-[0.92rem] leading-snug transition-colors", current ? "border-zari bg-[#fbf3e1]" : "bg-card")}>
+      <Info className="mt-0.5 size-4 shrink-0 text-madder" aria-hidden />
+      <span>
+        <strong className="font-semibold">Photos marked “AI model” use an AI-generated model.</strong> Colour and design may vary slightly from the actual saree — the flat-lay photos show the true colours. Ask us on WhatsApp for real daylight photos or a video.
+      </span>
+    </p>
   );
 }
