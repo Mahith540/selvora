@@ -12,7 +12,10 @@
   // Keep the workers.dev address on (it forwards to selvora.life once the domain is attached)
   "workers_dev": true,
   // Custom domain — DNS + SSL are created automatically by Cloudflare
-  "routes": [{ "pattern": "selvora.life", "custom_domain": true }],
+  "routes": [
+    { "pattern": "selvora.life", "custom_domain": true },
+    { "pattern": "www.selvora.life", "custom_domain": true }
+  ],
   // Create once with:  npx wrangler kv namespace create selvora-cache
   // then paste the returned id into BOTH entries below.
   "kv_namespaces": [
