@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
     ],
   },
   poweredByHeader: false,
+  async redirects() {
+    // One canonical address: www and the old workers.dev URL forward to selvora.life
+    return ["www.selvora.life"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://selvora.life/:path*",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

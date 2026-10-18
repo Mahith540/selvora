@@ -9,6 +9,8 @@
     "binding": "ASSETS"
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "selvora" }],
+  // Keep the workers.dev address on (it forwards to selvora.life once the domain is attached)
+  "workers_dev": true,
   // Create once with:  npx wrangler kv namespace create selvora-cache
   // then paste the returned id into BOTH entries below.
   "kv_namespaces": [
