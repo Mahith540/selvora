@@ -1,23 +1,25 @@
 /**
- * Creates (or updates) the single Selvora admin account.
+ * Creates / updates the Selvora Studio admin accounts.
  *
  *   npm run seed:admin
  *
  * Reads from .env.local (never commit it):
- *   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ADMIN_EMAIL, ADMIN_PASSWORD
+ *   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+ *   ADMIN_EMAIL,   ADMIN_PASSWORD      ← main admin (required)
+ *   ADMIN_2_EMAIL, ADMIN_2_PASSWORD    ← optional extra admins (ADMIN_3_…, ADMIN_4_…)
  *
- * Running it again with a new ADMIN_PASSWORD changes the password.
- * Running it with a new ADMIN_EMAIL replaces the admin (the old account loses access).
+ * - Re-running with a new password changes it.
+ * - Admin access is synced to exactly the accounts listed: anyone removed from
+ *   .env.local loses Studio access (their login still exists but can't do anything).
+ * - More than one admin needs migration 0003_multiple_admins.sql.
  */
 import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 
-config({ path: ".env.local" });
+config({ path: ".env.local", quiet: true });
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-const password = process.env.ADMIN_PASSWORD;
 
 function fail(msg: string): never {
   console.error(`\n✖ ${msg}\n`);
@@ -25,10 +27,27 @@ function fail(msg: string): never {
 }
 
 if (!url || !serviceKey) fail("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local");
-if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail("Set a valid ADMIN_EMAIL in .env.local");
-if (!password || password.length < 12) fail("ADMIN_PASSWORD must be at least 12 characters");
-if (!/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password))
-  fail("ADMIN_PASSWORD needs upper-case, lower-case letters and a number");
+
+interface AdminSpec {
+  label: string;
+  email: string;
+  password: string;
+}
+
+const specs: AdminSpec[] = [];
+for (let n = 1; n <= 10; n++) {
+  const prefix = n === 1 ? "ADMIN" : `ADMIN_${n}`;
+  const email = process.env[`${prefix}_EMAIL`]?.trim().toLowerCase();
+  const password = process.env[`${prefix}_PASSWORD`];
+  if (!email && !password) continue;
+  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail(`Set a valid ${prefix}_EMAIL in .env.local`);
+  if (!password || password.length < 12) fail(`${prefix}_PASSWORD must be at least 12 characters`);
+  if (!/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password))
+    fail(`${prefix}_PASSWORD needs upper-case, lower-case letters and a number`);
+  specs.push({ label: prefix, email, password });
+}
+if (!specs.some((s) => s.label === "ADMIN")) fail("Set ADMIN_EMAIL and ADMIN_PASSWORD in .env.local");
+if (new Set(specs.map((s) => s.email)).size !== specs.length) fail("The same email is listed twice");
 
 const sb = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -44,26 +63,33 @@ async function findUserByEmail(target: string) {
 }
 
 async function main() {
-  let user = await findUserByEmail(email!);
-
-  if (user) {
-    const { error } = await sb.auth.admin.updateUserById(user.id, { password, email_confirm: true });
-    if (error) fail(`Could not update password: ${error.message}`);
-    console.log(`✓ Updated password for ${email}`);
-  } else {
-    const { data, error } = await sb.auth.admin.createUser({ email, password, email_confirm: true, app_metadata: { role: "admin" } });
-    if (error || !data.user) fail(`Could not create user: ${error?.message}`);
-    user = data.user;
-    console.log(`✓ Created admin user ${email}`);
+  const ids: string[] = [];
+  for (const s of specs) {
+    let user = await findUserByEmail(s.email);
+    if (user) {
+      const { error } = await sb.auth.admin.updateUserById(user.id, { password: s.password, email_confirm: true });
+      if (error) fail(`Could not update ${s.email}: ${error.message}`);
+      console.log(`✓ Updated password for ${s.email}`);
+    } else {
+      const { data, error } = await sb.auth.admin.createUser({ email: s.email, password: s.password, email_confirm: true, app_metadata: { role: "admin" } });
+      if (error || !data.user) fail(`Could not create ${s.email}: ${error?.message}`);
+      user = data.user;
+      console.log(`✓ Created admin user ${s.email}`);
+    }
+    ids.push(user.id);
   }
 
-  // Single admin: remove anyone else, then register this user.
-  const { error: delErr } = await sb.from("admin_users").delete().neq("user_id", user.id);
-  if (delErr) fail(`Could not reset admin_users (did you run the SQL migration?): ${delErr.message}`);
-  const { error: insErr } = await sb.from("admin_users").upsert({ user_id: user.id });
-  if (insErr) fail(`Could not register admin: ${insErr.message}`);
+  // Sync admin access to exactly these accounts.
+  const { error: delErr } = await sb.from("admin_users").delete().not("user_id", "in", `(${ids.join(",")})`);
+  if (delErr) fail(`Could not update admin access (did you run the SQL migrations?): ${delErr.message}`);
+  const { error: insErr } = await sb.from("admin_users").upsert(ids.map((user_id) => ({ user_id })));
+  if (insErr) {
+    if (/admin_users_singleton|duplicate key/i.test(insErr.message))
+      fail("Only one admin is allowed by the database. Run supabase/migrations/0003_multiple_admins.sql in the Supabase SQL Editor first.");
+    fail(`Could not grant admin access: ${insErr.message}`);
+  }
 
-  console.log("✓ Admin access granted. Sign in at /admin/login\n");
+  console.log(`✓ Studio access: ${specs.length} admin${specs.length > 1 ? "s" : ""}. Sign in at /admin/login\n`);
 }
 
 main();
