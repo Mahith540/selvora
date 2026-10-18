@@ -3,12 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Eye, EyeOff, Pencil, Plus, Search, Star } from "lucide-react";
+import { Eye, EyeOff, Pencil, Plus, Search, Star, Upload } from "lucide-react";
 import { PageTitle } from "@/components/admin/shell";
 import { StockToggle } from "@/components/admin/stock-toggle";
 import { useCatalog } from "@/components/store/catalog-provider";
 import { buttonVariants } from "@/components/ui/button";
-import { formatPrice } from "@/config/site";
 import { mutate } from "@/lib/admin/mutate";
 import { categoryPath, coverImage } from "@/lib/catalog/selectors";
 import type { StockStatus } from "@/lib/types";
@@ -50,9 +49,14 @@ export default function ProductsAdminPage() {
         title="Products"
         description="Changes go live on the storefront instantly."
         action={
-          <Link href="/admin/products/new" className={buttonVariants({ size: "xl" })}>
-            <Plus aria-hidden /> Add product
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/admin/products/bulk" className={buttonVariants({ size: "xl" })}>
+              <Upload aria-hidden /> Bulk add from photos
+            </Link>
+            <Link href="/admin/products/new" className={buttonVariants({ size: "xl", variant: "outline" })}>
+              <Plus aria-hidden /> Add one product
+            </Link>
+          </div>
         }
       />
 
@@ -91,8 +95,9 @@ export default function ProductsAdminPage() {
                 </div>
                 <div className="min-w-0">
                   <Link href={`/admin/products/${p.id}`} className="block truncate font-display text-lg hover:underline">{p.name}</Link>
+                  <PriceInput id={p.id} name={p.name} price={p.price} />
                   <p className="text-sm text-muted-foreground">
-                    {categoryPath(catalog, p.categoryId).map((c) => c.name).join(" · ")} · {formatPrice(p.price)}
+                    {categoryPath(catalog, p.categoryId).map((c) => c.name).join(" · ")}
                     {!p.isPublished && <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-xs font-semibold">Hidden</span>}
                   </p>
                 </div>
@@ -127,5 +132,34 @@ export default function ProductsAdminPage() {
         {products.length === 0 && <li className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">No products match.</li>}
       </ul>
     </>
+  );
+}
+
+/** Edit the price right in the list: type and press Enter (or tap away). */
+function PriceInput({ id, name, price }: { id: string; name: string; price: number }) {
+  const [value, setValue] = useState(String(price));
+  const [prev, setPrev] = useState(price);
+  if (price !== prev) {
+    setPrev(price);
+    setValue(String(price));
+  }
+  const save = () => {
+    const n = Math.round(Number(value));
+    if (!value || !Number.isFinite(n) || n <= 0) return setValue(String(price));
+    if (n !== price) void mutate(`Price updated to ₹${n.toLocaleString("en-IN")}`, (sb) => sb.from("products").update({ price: n }).eq("id", id));
+  };
+  return (
+    <label className="my-1 flex w-fit items-center gap-1 rounded-lg border bg-background pl-2.5 focus-within:ring-2 focus-within:ring-ring/40">
+      <span className="text-muted-foreground">₹</span>
+      <input
+        inputMode="numeric"
+        value={value}
+        onChange={(e) => setValue(e.target.value.replace(/\D/g, ""))}
+        onBlur={save}
+        onKeyDown={(e) => e.key === "Enter" && (e.currentTarget as HTMLInputElement).blur()}
+        aria-label={`Price for ${name}`}
+        className="h-9 w-24 bg-transparent pr-2 font-semibold outline-none"
+      />
+    </label>
   );
 }

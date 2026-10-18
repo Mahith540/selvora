@@ -48,7 +48,13 @@ npm run seed:catalog     # optional: loads the demo products (re-runnable)
 
 Sign in at **`/admin/login`** (it isn't linked anywhere on the public site).
 
-### Changing the admin password
+### Adding products
+
+- **Many at once:** Studio → Products → **Bulk add from photos**. Drop all photos; files named `Saree name F` / `P` / `B` (front, pallu, blouse) are grouped into one product in that order. Set category, price and colour per saree, tick any AI-model photos, then **Upload all**. Duplicate names are flagged — add the colour to the name.
+- **One at a time:** Studio → Products → **Add one product** (full details: fabric story, styling, draping, sizes).
+- **Prices:** edit directly in the Products list — type the new price and press Enter.
+
+### Forgot / changing the admin password
 
 Edit `ADMIN_PASSWORD` in `.env.local`, then run `npm run seed:admin` again. It updates the existing account.
 Changing `ADMIN_EMAIL` and re-running makes the new email the **only** admin; the old account loses access immediately.
