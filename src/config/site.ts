@@ -19,7 +19,7 @@ export const site = {
     { title: "Honest value.", body: "We won't promise the cheapest price. Quality like this isn't cheap, but we promise it's worth every rupee." },
   ],
   designer: {
-    name: "Your name here",
+    name: "Bandaru Sangeetha Naidu",
     role: "Founder & designer",
     quote: "Wear something no one else has.",
   },
