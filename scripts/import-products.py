@@ -18,7 +18,7 @@ Manifest shape:
     "slug": "...", "name": "...", "category": "<category slug>", "price": 2500,
     "description": "...", "fabric": "...", "fabric_story": "...", "care": "...",
     "styling": "...", "draping": "...", "colour": ["Red", "#c0242c"],
-    "tags": ["..."], "occasions": ["festive"], "featured": true,
+    "tags": ["..."], "occasions": ["festive"], "featured": true, "published": true,
     "images": [{"file": "Foo F.png", "alt": "...", "ai": false}]
   }]
 }
@@ -148,17 +148,17 @@ def main():
             "id": pid, "slug": p["slug"], "name": p["name"], "category_id": cats[p["category"]]["id"], "price": p["price"],
             "description": p.get("description"), "fabric": p.get("fabric"), "fabric_story": p.get("fabric_story"),
             "care": p.get("care"), "styling_tips": p.get("styling"), "draping_guide": p.get("draping"),
-            "stock_status": "in_stock", "is_featured": bool(p.get("featured")), "is_published": True, "tags": p.get("tags", []),
+            "stock_status": "in_stock", "is_featured": bool(p.get("featured")), "is_published": p.get("published", True), "tags": p.get("tags", []),
         })
         api("POST", "/rest/v1/product_images", body=images)
         colour = p.get("colour")
         api("POST", "/rest/v1/product_variants", body=[{
             "product_id": pid, "colour": colour[0] if colour else None, "colour_hex": colour[1] if colour else None,
-            "size": None, "stock_status": "in_stock",
-        }])
+            "size": size, "stock_status": "in_stock",
+        } for size in (p.get("sizes") or [None])])
         if p.get("occasions"):
             api("POST", "/rest/v1/product_occasions", body=[{"product_id": pid, "occasion_id": occ[o]} for o in p["occasions"]])
-        print(f"✓ {p['name']} → {p['category']} (₹{p['price']:,}), {len(images)} photos")
+        print(f"✓ {p['name']} → {p['category']} (₹{p['price']:,}), {len(images)} photos{'' if p.get('published', True) else ', hidden'}")
 
 
 if __name__ == "__main__":
