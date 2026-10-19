@@ -32,7 +32,7 @@ export function Logo({ className, tone = "ink", tagline, detail = "compact" }: {
       aria-label="Selvora — home"
       className={cn("inline-flex items-center gap-[0.45em] text-[1.5rem] leading-none", tone === "ivory" ? "text-ivory" : "text-ink", className)}
     >
-      <Mark tone={tone === "ivory" ? "dark" : "light"} detail={detail} className="h-[1.55em] w-auto" />
+      <Mark tone={tone === "ivory" ? "dark" : "light"} detail={detail} className="h-[2.05em] w-auto" />
       <span className="flex flex-col">
         <span className="font-display text-[0.78em] font-[380] uppercase tracking-[0.32em]" style={{ fontVariationSettings: '"SOFT" 0, "opsz" 144' }}>
           Selvora
