@@ -22,7 +22,7 @@ Without Supabase keys the store still runs on the **built-in demo catalog** (`sr
 | Variable | Where | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | public | Your live URL — used in WhatsApp links, sitemap and social previews |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | Boutique number, digits only with country code (`919542130703`) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | Boutique number, digits only with country code (`919618410936`) |
 | `NEXT_PUBLIC_SUPABASE_URL` | public | Supabase → Project Settings → API |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | public | Supabase → Project Settings → API Keys (`sb_publishable_…`; safe in the browser, protected by RLS). Legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` also works |
 | `SUPABASE_SERVICE_ROLE_KEY` | **secret** | The `sb_secret_…` key (or legacy `service_role`). Server only. Used for login rate limiting and the seed scripts. Never expose it |

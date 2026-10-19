@@ -27,7 +27,7 @@ export const site = {
   region: "Telangana, India",
   instagram: "selvora.boutique",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919542130703",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919618410936",
   hours: "Mon – Sat, 10am – 8pm IST",
   mapQuery: "Hyderabad, Telangana",
 } as const;

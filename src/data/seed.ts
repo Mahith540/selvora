@@ -665,14 +665,14 @@ export const seedTestimonials = [
 
 export const seedMedia = [
   { slot: "hero", id: IMG.pinkBridal, alt: "Woman in a rani pink Kanjivaram saree between trees", caption: "The Wedding Edit", link: "/shop?occasion=wedding" },
-  { slot: "hero", id: IMG.voileDress, alt: "Woman in a white cotton dress twirling outdoors", caption: "Summer whites", link: "/shop/dresses" },
+  { slot: "hero", id: "1679849922748-f59ba2e10c10", alt: "Smiling woman in a cream Kerala kasavu saree with a gold border", caption: "Festive whites", link: "/shop/sarees" },
   { slot: "hero", id: IMG.sageSilk, alt: "Close portrait in a sage silk saree", caption: "Quiet luxe", link: "/shop?occasion=quiet-luxe" },
   { slot: "banner", id: IMG.ikatLoom, alt: "Weaver at a Pochampally ikat loom", caption: "We go looking, so you don't have to.", link: "/about" },
   { slot: "process", id: IMG.spinning, alt: "Woman spinning yarn on a charkha", caption: "Yarn, spun by hand", link: null },
   { slot: "process", id: IMG.ikatLoom, alt: "Ikat pattern taking shape on the loom", caption: "Ikat, tied and dyed before weaving", link: null },
   { slot: "process", id: IMG.loomClose, alt: "A saree border being woven on a wooden loom", caption: "The border, thread by thread", link: null },
   { slot: "process", id: IMG.sewingHands, alt: "Hands guiding fabric through a sewing machine", caption: "Cut & stitched in Hyderabad", link: null },
-  { slot: "designer", id: IMG.atelier, alt: "The designer at work in the Selvora studio", caption: "In the studio", link: null },
+  { slot: "designer", id: "1719154717733-d37860cdee24", alt: "A woman weaving fabric by hand on a traditional wooden loom", caption: "In the weaving towns", link: null },
   { slot: "lookbook", id: IMG.wineBridal3, alt: "Bride in a wine Banarasi saree on a riverside", caption: "Sravani's wedding, 2025", link: null },
   { slot: "lookbook", id: IMG.magentaSilk, alt: "Woman in a magenta silk saree in a garden", caption: "Garden pheras", link: null },
   { slot: "lookbook", id: IMG.ivoryAnarkali, alt: "Ivory anarkali in a golden corridor", caption: "Reception, Taj Falaknuma", link: null },
