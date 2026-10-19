@@ -14,7 +14,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
     <main className="grid min-h-dvh place-items-center bg-sand/60 px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex justify-center">
-          <Logo />
+          <Logo tagline detail="full" className="text-[2rem]" />
         </div>
         <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
           <div className="selvedge" aria-hidden />

@@ -1,24 +1,48 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { MARK, MARK_VIEWBOX } from "./logo-paths";
 
-/** Wordmark: Fraunces italic "Selvora" with a woven diamond in place of a tittle. */
-export function Logo({ className, tone = "ink" }: { className?: string; tone?: "ink" | "ivory" }) {
+/**
+ * The Selvora mark: a mehrab arch in zari gold crowned by the Sudarshana chakra,
+ * with an engraved lotus and an italic "S". `compact` (default) is tuned for
+ * small sizes like the header; use `full` where the mark is shown large.
+ */
+export function Mark({ className, tone = "light", detail = "compact", title }: { className?: string; tone?: "light" | "dark"; detail?: "compact" | "full"; title?: string }) {
+  const gold = tone === "dark" ? "#c9a45c" : "var(--zari)";
+  const letter = tone === "dark" ? "var(--background)" : "var(--primary)";
+  const v = MARK[detail];
+  return (
+    <svg viewBox={MARK_VIEWBOX} className={cn("shrink-0", className)} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
+      {v.strokes.map((s, i) => (
+        <path key={i} d={s.d} fill="none" stroke={gold} strokeWidth={s.w} strokeLinejoin="round" strokeLinecap="round" />
+      ))}
+      {v.fills.map((d, i) => (
+        <path key={`f${i}`} d={d} fill={gold} />
+      ))}
+      <path d={v.letter} fill={letter} />
+    </svg>
+  );
+}
+
+/** Wordmark lockup: arch mark + spaced "SELVORA" in Fraunces caps. Scales with font-size. */
+export function Logo({ className, tone = "ink", tagline, detail = "compact" }: { className?: string; tone?: "ink" | "ivory"; tagline?: boolean; detail?: "compact" | "full" }) {
   return (
     <Link
       href="/"
       aria-label="Selvora — home"
-      className={cn(
-        "inline-flex items-center gap-1.5 font-display text-[1.65rem] leading-none italic tracking-tight",
-        tone === "ivory" ? "text-ivory" : "text-ink",
-        className,
-      )}
-      style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}
+      className={cn("inline-flex items-center gap-[0.45em] text-[1.5rem] leading-none", tone === "ivory" ? "text-ivory" : "text-ink", className)}
     >
-      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden className="shrink-0 -translate-y-px">
-        <path d="M6 0 12 6 6 12 0 6Z" className="fill-madder" />
-        <path d="M6 3 9 6 6 9 3 6Z" className="fill-zari" />
-      </svg>
-      Selvora
+      <Mark tone={tone === "ivory" ? "dark" : "light"} detail={detail} className="h-[1.55em] w-auto" />
+      <span className="flex flex-col">
+        <span className="font-display text-[0.78em] font-[380] uppercase tracking-[0.32em]" style={{ fontVariationSettings: '"SOFT" 0, "opsz" 144' }}>
+          Selvora
+        </span>
+        {tagline && (
+          <span className={cn("mt-[0.35em] text-[0.3em] font-medium uppercase tracking-[0.34em]", tone === "ivory" ? "text-[#d9bf7f]" : "text-madder")}>
+            Sarees · Hyderabad
+          </span>
+        )}
+      </span>
     </Link>
   );
 }

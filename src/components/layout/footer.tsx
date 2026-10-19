@@ -12,7 +12,7 @@ export function Footer() {
       <div className="pallu h-6" aria-hidden />
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
-          <Logo tone="ivory" />
+          <Logo tone="ivory" tagline detail="full" className="text-[2rem]" />
           <p className="mt-4 max-w-xs font-display text-xl italic text-ivory">{site.tagline}</p>
           <p className="mt-3 max-w-sm text-[0.95rem] text-ivory/70">
             Authentic, hard-to-find sarees and dresses, chosen by us for you. Based in {site.city}, shipping across India.
