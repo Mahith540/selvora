@@ -132,3 +132,24 @@ export function newestIds(c: Catalog): Set<string> {
   }
   return ids;
 }
+
+/** Ids of categories that have at least one published product (counting sub-categories for top-level ones). */
+export function stockedCategoryIds(c: Catalog): Set<string> {
+  const ids = new Set<string>();
+  for (const p of publicProducts(c)) {
+    ids.add(p.categoryId);
+    const parent = c.categories.find((x) => x.id === p.categoryId)?.parentId;
+    if (parent) ids.add(parent);
+  }
+  return ids;
+}
+
+/** Storefront versions: hide categories with nothing to buy (they reappear as soon as a product is published). */
+export const shopTopCategories = (c: Catalog) => {
+  const stocked = stockedCategoryIds(c);
+  return topCategories(c).filter((x) => stocked.has(x.id));
+};
+export const shopChildCategories = (c: Catalog, parentId: string) => {
+  const stocked = stockedCategoryIds(c);
+  return childCategories(c, parentId).filter((x) => stocked.has(x.id));
+};

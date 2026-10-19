@@ -11,7 +11,7 @@ import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import {
   categoryBySlug,
-  childCategories,
+  shopChildCategories as childCategories,
   descendantIds,
   filterProducts,
   publicProducts,

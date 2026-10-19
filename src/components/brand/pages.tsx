@@ -342,12 +342,14 @@ export function Contact() {
             <ul className="mt-6 space-y-3 text-[1.02rem]">
               <li className="flex items-center gap-3"><MapPin className="size-5 text-madder" aria-hidden /> {site.city}, {site.region}</li>
               <li className="flex items-center gap-3"><Clock className="size-5 text-madder" aria-hidden /> {site.hours}</li>
-              <li>
-                <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:underline">
-                  <InstagramIcon className="text-madder" /> @{site.instagram}
-                </a>
-              </li>
-              <li className="flex items-center gap-3"><MessageCircleHeart className="size-5 text-madder" aria-hidden /> Shipping across India</li>
+              {site.instagram && (
+                <li>
+                  <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:underline">
+                    <InstagramIcon className="text-madder" /> @{site.instagram}
+                  </a>
+                </li>
+              )}
+              <li className="flex items-center gap-3"><MessageCircleHeart className="size-5 text-madder" aria-hidden /> Delivering in {site.deliveryAreas.join(" & ")} · <Link href="/shipping-returns" className="underline hover:text-madder">Shipping & returns</Link></li>
             </ul>
           </div>
           <div className="relative min-h-72 overflow-hidden rounded-xl bg-sand">

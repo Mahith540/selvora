@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import { Lookbook } from "@/components/brand/pages";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Lookbook & portfolio",
-  description: "Real weddings, festivals and moments in Selvora sarees and dresses — plus our designer, our weavers and how every piece is made.",
-  alternates: { canonical: "/lookbook" },
-};
-
+// The lookbook is closed for now (no real customer photos yet). To reopen it, restore:
+//   import { Lookbook } from "@/components/brand/pages";  →  return <Lookbook />;
+// and add "/lookbook" back to the header, footer and sitemap.
 export default function LookbookPage() {
-  return <Lookbook />;
+  notFound();
 }

@@ -10,7 +10,7 @@ import { Rail } from "@/components/store/rail";
 import { WhatsAppButton } from "@/components/store/whatsapp";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
-import { childCategories, publicProducts, topCategories } from "@/lib/catalog/selectors";
+import { publicProducts, shopChildCategories as childCategories, shopTopCategories as topCategories } from "@/lib/catalog/selectors";
 import type { SiteMedia } from "@/lib/types";
 import { generalMessage } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -19,7 +19,9 @@ const bySlot = (media: SiteMedia[], slot: SiteMedia["slot"]) => media.filter((m)
 
 /* ---------------------------------------------------------------- Hero */
 export function Hero() {
-  const { media } = useCatalog();
+  const catalog = useCatalog();
+  const { media } = catalog;
+  const hasDresses = topCategories(catalog).some((c) => c.slug === "dresses");
   const [main, second, third] = bySlot(media, "hero");
 
   return (
@@ -34,14 +36,14 @@ export function Hero() {
             Woven stories, <em className="text-madder">worn by you.</em>
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted-foreground text-pretty">
-            Ikkat, Venkatagiri, Banarasi, Jamdani, Kashmiri and pure silk sarees — plus easy dresses under ₹2,000. See something you love? Just message us.
+            Ikkat, Banarasi, Jamdani, Kashmiri and pure silk sarees{hasDresses ? " — plus easy dresses under ₹2,000" : ""}. See something you love? Just message us.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href="/shop/sarees" className={cn(buttonVariants({ size: "xl" }), "font-semibold")}>
               Shop sarees <ArrowRight aria-hidden />
             </Link>
-            <Link href="/shop/dresses" className={cn(buttonVariants({ size: "xl", variant: "outline" }), "font-semibold")}>
-              Shop dresses
+            <Link href={hasDresses ? "/shop/dresses" : "/about"} className={cn(buttonVariants({ size: "xl", variant: "outline" }), "font-semibold")}>
+              {hasDresses ? "Shop dresses" : "Our story"}
             </Link>
           </div>
           <p className="mt-5 text-[0.95rem] text-muted-foreground">
@@ -126,8 +128,8 @@ export function CategoryTiles() {
   const tops = topCategories(catalog);
   return (
     <section aria-labelledby="cat-title" className="container-page mt-20 md:mt-28">
-      <SectionHeading id="cat-title" eyebrow="The collections" title="Two wardrobes, one boutique" />
-      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+      <SectionHeading id="cat-title" eyebrow="The collections" title={tops.length > 1 ? "Two wardrobes, one boutique" : "The collection"} />
+      <div className={cn("grid gap-4 md:gap-6", tops.length > 1 && "md:grid-cols-2")}>
         {tops.map((top) => (
           <div key={top.id} className="overflow-hidden rounded-2xl border bg-card">
             <Link href={`/shop/${top.slug}`} className="group relative block aspect-[16/11] overflow-hidden bg-sand md:aspect-[4/3]">
@@ -350,7 +352,7 @@ export function Gallery() {
         title="Our pieces, your moments"
         intro={
           <>
-            Tag <a className="text-madder underline" href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer">@{site.instagram}</a> and we might feature you here.
+            Tag us <a className="text-madder underline" href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer">@{site.instagram}</a> and we might feature you here.
           </>
         }
       />

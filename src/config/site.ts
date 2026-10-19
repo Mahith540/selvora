@@ -25,7 +25,10 @@ export const site = {
   },
   city: "Hyderabad",
   region: "Telangana, India",
-  instagram: "selvora.boutique",
+  /** Instagram handle without @ — leave empty to hide Instagram links everywhere. */
+  instagram: "",
+  /** Where we deliver — shown in the footer, product pages and Shipping & Returns. */
+  deliveryAreas: ["Hyderabad", "Warangal"],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919618410936",
   hours: "Mon – Sat, 10am – 8pm IST",

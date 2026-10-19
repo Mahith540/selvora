@@ -9,14 +9,13 @@ import { useCatalog } from "@/components/store/catalog-provider";
 import { SearchDialog } from "@/components/store/search-dialog";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { WhatsAppButton } from "@/components/store/whatsapp";
-import { childCategories, topCategories } from "@/lib/catalog/selectors";
+import { shopChildCategories as childCategories, shopTopCategories as topCategories } from "@/lib/catalog/selectors";
 import { generalMessage } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { useHydrated, useShop } from "@/stores/shop";
 
 const NAV = [
   { href: "/shop?occasion=wedding", label: "Wedding" },
-  { href: "/lookbook", label: "Lookbook" },
   { href: "/about", label: "Our story" },
 ];
 

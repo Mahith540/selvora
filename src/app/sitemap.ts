@@ -8,7 +8,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const catalog = await getCatalog();
   const now = new Date();
-  const statics = ["/", "/shop", "/lookbook", "/about"].map((p) => ({
+  const statics = ["/", "/shop", "/about", "/shipping-returns", "/privacy"].map((p) => ({
     url: absoluteUrl(p),
     lastModified: now,
     changeFrequency: "weekly" as const,

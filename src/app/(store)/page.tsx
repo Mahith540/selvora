@@ -1,4 +1,4 @@
-import { BrandStory, CategoryTiles, FeaturedEdit, Gallery, Hero, NewArrivals, ShopByOccasion, Testimonials, WeaverBanner } from "@/components/home/sections";
+import { BrandStory, CategoryTiles, FeaturedEdit, Hero, NewArrivals, ShopByOccasion, Testimonials, WeaverBanner } from "@/components/home/sections";
 
 export default function HomePage() {
   return (
@@ -10,8 +10,8 @@ export default function HomePage() {
       <WeaverBanner />
       <NewArrivals />
       <BrandStory />
+      {/* Shows only when published testimonials exist (Studio → Testimonials) */}
       <Testimonials />
-      <Gallery />
     </>
   );
 }
