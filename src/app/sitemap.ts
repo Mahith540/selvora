@@ -3,8 +3,6 @@ import { categoryPath } from "@/lib/catalog/selectors";
 import { getCatalog } from "@/lib/catalog/server";
 import { absoluteUrl } from "@/lib/whatsapp";
 
-export const revalidate = 3600;
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const catalog = await getCatalog();
   const now = new Date();

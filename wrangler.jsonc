@@ -16,11 +16,5 @@
     { "pattern": "selvora.life", "custom_domain": true },
     { "pattern": "www.selvora.life", "custom_domain": true }
   ],
-  // Create once with:  npx wrangler kv namespace create selvora-cache
-  // then paste the returned id into BOTH entries below.
-  "kv_namespaces": [
-    { "binding": "NEXT_INC_CACHE_KV", "id": "738a65812c654f6b9a05a5caa97300af" },
-    { "binding": "NEXT_TAG_CACHE_KV", "id": "738a65812c654f6b9a05a5caa97300af" }
-  ],
   "observability": { "enabled": true }
 }

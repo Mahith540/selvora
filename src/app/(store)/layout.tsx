@@ -4,7 +4,6 @@ import { FloatingChat, MobileBar } from "@/components/layout/mobile-bar";
 import { CatalogProvider } from "@/components/store/catalog-provider";
 import { getCatalog } from "@/lib/catalog/server";
 
-export const revalidate = 300;
 
 export default async function StoreLayout({ children }: LayoutProps<"/">) {
   const catalog = await getCatalog();

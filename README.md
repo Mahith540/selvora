@@ -96,9 +96,14 @@ One-time setup (already done for this project):
 
 ```bash
 npx wrangler login
-npx wrangler kv namespace create selvora-cache          # id goes into wrangler.jsonc (both entries)
 npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY       # stored encrypted in Cloudflare
 ```
+
+**No KV needed:** pages are pre-built at deploy and served from Workers static assets
+(`open-next.config.ts` → static-assets incremental cache). The free KV tier only allows
+1,000 writes/day, which ISR + frequent deploys exceeded. Freshness comes from the browser:
+every storefront tab loads the live catalog from Supabase and stays in sync over Realtime;
+products added after a deploy are rendered on demand.
 
 Public build values live in **`.env.production`** (committed — it contains no secrets).
 
