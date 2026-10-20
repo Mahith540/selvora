@@ -22,10 +22,19 @@ export async function getServerSupabase(): Promise<SupabaseClient> {
   });
 }
 
-/** Anonymous, cookie-less client for public reads that can be cached. */
+/**
+ * Anonymous, cookie-less client for public catalog reads.
+ *
+ * Uses Next's un-patched fetch so catalog reads are never served from (or block on)
+ * the Next data cache: pages still pre-render at deploy, and a product published
+ * after a deploy renders on demand with fresh data instead of 404ing or erroring.
+ */
+const rawFetch: typeof fetch = (globalThis.fetch as typeof fetch & { _nextOriginalFetch?: typeof fetch })._nextOriginalFetch ?? fetch;
+
 export function getPublicSupabase(): SupabaseClient {
   return createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: (input, init) => rawFetch(input, init) },
   });
 }
 

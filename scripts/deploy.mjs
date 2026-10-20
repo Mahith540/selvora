@@ -44,6 +44,8 @@ process.on("SIGINT", () => {
 
 try {
   if (hadLocal) fs.renameSync(LOCAL, BACKUP);
+  // Start from a fresh catalog: a stale fetch cache from an earlier build would freeze old products/links
+  fs.rmSync(".next/cache/fetch-cache", { recursive: true, force: true });
   run("npx opennextjs-cloudflare build");
 
   const leaks = [];
