@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       })),
       // Lookbook is closed for now — send old links home (temporary, so it can reopen later)
       { source: "/lookbook", destination: "/", permanent: false },
+      // Renamed products keep their old links working
+      { source: "/product/fancy-0-to-100-double-shade", destination: "/product/royal-blue-double-shade-saree", permanent: true },
     ];
   },
   async headers() {

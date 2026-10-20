@@ -349,7 +349,7 @@ export function Contact() {
                   </a>
                 </li>
               )}
-              <li className="flex items-center gap-3"><MessageCircleHeart className="size-5 text-madder" aria-hidden /> Delivering in {site.deliveryAreas.join(" & ")} · <Link href="/shipping-returns" className="underline hover:text-madder">Shipping & returns</Link></li>
+              <li className="flex items-center gap-3"><MessageCircleHeart className="size-5 text-madder" aria-hidden /> Delivering {site.delivery} · shipping extra · <Link href="/shipping-returns" className="underline hover:text-madder">Shipping & returns</Link></li>
             </ul>
           </div>
           <div className="relative min-h-72 overflow-hidden rounded-xl bg-sand">

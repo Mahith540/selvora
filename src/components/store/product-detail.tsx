@@ -158,7 +158,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                 </>
               )}
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">Inclusive of taxes · shipping confirmed on WhatsApp</p>
+            <p className="mt-1 text-sm text-muted-foreground">Inclusive of taxes · shipping charged separately</p>
 
             <p className="mt-5 text-[1.05rem] leading-relaxed text-pretty">{product.description}</p>
 
@@ -262,7 +262,7 @@ export function ProductDetail({ slug }: { slug: string }) {
 
             <ul className="mt-6 grid gap-3 rounded-xl bg-muted p-4 text-[0.95rem] sm:p-5 xl:grid-cols-3">
               <li className="flex items-start gap-2"><MessageCircleHeart className="mt-0.5 size-5 shrink-0 text-madder" aria-hidden />Real daylight photos on request</li>
-              <li className="flex items-start gap-2"><Truck className="mt-0.5 size-5 shrink-0 text-madder" aria-hidden />Delivery in {site.deliveryAreas.join(" & ")}</li>
+              <li className="flex items-start gap-2"><Truck className="mt-0.5 size-5 shrink-0 text-madder" aria-hidden />Delivery {site.delivery} · shipping extra</li>
               <li className="flex items-start gap-2"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-madder" aria-hidden />Confirm before you pay — no surprises</li>
             </ul>
 

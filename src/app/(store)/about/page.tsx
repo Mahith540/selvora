@@ -19,7 +19,7 @@ export default function AboutPage() {
     telephone: `+${site.whatsappNumber}`,
     address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: "Telangana", addressCountry: "IN" },
     ...(site.instagram ? { sameAs: [`https://instagram.com/${site.instagram}`] } : {}),
-    areaServed: site.deliveryAreas,
+    areaServed: "IN",
     openingHours: "Mo-Sa 10:00-20:00",
   };
   return (

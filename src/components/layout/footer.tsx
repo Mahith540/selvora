@@ -16,7 +16,7 @@ export function Footer() {
           <Logo tone="ivory" tagline detail="full" className="text-[2rem]" />
           <p className="mt-4 max-w-xs font-display text-xl italic text-ivory">{site.tagline}</p>
           <p className="mt-3 max-w-sm text-[0.95rem] text-ivory/70">
-            Authentic, hard-to-find sarees and dresses, chosen by us for you. Based in {site.city}, delivering in {site.deliveryAreas.join(" & ")}.
+            Authentic, hard-to-find sarees and dresses, chosen by us for you. Based in {site.city}, delivering {site.delivery}.
           </p>
         </div>
         <FooterCol title="Shop">
@@ -55,7 +55,7 @@ export function Footer() {
       <div className="border-t border-ivory/10">
         <div className="container-page flex flex-col gap-2 py-6 pb-28 text-sm text-ivory/60 md:flex-row md:justify-between md:pb-6">
           <p>© {year} Selvora. Made with care in Hyderabad.</p>
-          <p>Prices in INR, inclusive of taxes. Orders confirmed over WhatsApp.</p>
+          <p>Prices in INR, inclusive of taxes. Shipping charged separately · orders confirmed over WhatsApp.</p>
         </div>
       </div>
     </footer>

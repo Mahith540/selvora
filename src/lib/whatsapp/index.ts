@@ -50,9 +50,9 @@ export function bagMessage(lines: EnquiryLine[]) {
     "",
     ...items,
     "",
-    `Total: ${formatPrice(total)}`,
+    `Total: ${formatPrice(total)} (+ shipping)`,
     "",
-    "Could you confirm availability and delivery?",
+    "Could you confirm availability and the shipping charge to my address?",
   ].join("\n");
 }
 

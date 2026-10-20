@@ -88,8 +88,8 @@ export function BagView() {
             <h2 className="font-display text-2xl">Summary</h2>
             <dl className="mt-4 space-y-2 text-[1rem]">
               <div className="flex justify-between"><dt>{count} {count === 1 ? "piece" : "pieces"}</dt><dd>{formatPrice(total)}</dd></div>
-              <div className="flex justify-between text-muted-foreground"><dt>Shipping</dt><dd>Confirmed on chat</dd></div>
-              <div className="flex justify-between border-t pt-3 text-lg font-semibold"><dt>Estimated total</dt><dd>{formatPrice(total)}</dd></div>
+              <div className="flex justify-between text-muted-foreground"><dt>Shipping</dt><dd>Charged separately</dd></div>
+              <div className="flex justify-between border-t pt-3 text-lg font-semibold"><dt>Total (excl. shipping)</dt><dd>{formatPrice(total)}</dd></div>
             </dl>
             {lines.length !== available.length && (
               <p className="mt-3 rounded-lg bg-muted p-3 text-sm">Sold-out pieces won&rsquo;t be included in your message.</p>
