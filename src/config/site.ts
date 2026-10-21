@@ -31,7 +31,7 @@ export const site = {
   delivery: "across India",
   shippingNote: "Shipping is charged separately",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919618410936",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919030638139",
   hours: "Mon – Sat, 10am – 8pm IST",
   mapQuery: "Hyderabad, Telangana",
 } as const;
