@@ -128,8 +128,12 @@ export function CategoryTiles() {
   const tops = topCategories(catalog);
   return (
     <section aria-labelledby="cat-title" className="container-page mt-20 md:mt-28">
-      <SectionHeading id="cat-title" eyebrow="The collections" title={tops.length > 1 ? "Two wardrobes, one boutique" : "The collection"} />
-      <div className={cn("grid gap-4 md:gap-6", tops.length > 1 && "md:grid-cols-2")}>
+      <SectionHeading
+        id="cat-title"
+        eyebrow="The collections"
+        title={tops.length === 1 ? "The collection" : tops.length === 2 ? "Two wardrobes, one boutique" : "Everything for the look, in one boutique"}
+      />
+      <div className={cn("grid gap-4 md:gap-6", tops.length === 2 && "md:grid-cols-2", tops.length >= 3 && "md:grid-cols-2 lg:grid-cols-3")}>
         {tops.map((top) => (
           <div key={top.id} className="overflow-hidden rounded-2xl border bg-card">
             <Link href={`/shop/${top.slug}`} className="group relative block aspect-[16/11] overflow-hidden bg-sand md:aspect-[4/3]">

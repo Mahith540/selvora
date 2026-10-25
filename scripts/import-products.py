@@ -12,7 +12,7 @@ from .env.local. Re-running is safe: products whose slug already exists are skip
 Manifest shape:
 {
   "photo_dir": "~/Downloads",
-  "new_categories": [{"slug": "fancy-sarees", "name": "Fancy", "parent": "sarees", "description": "..."}],
+  "new_categories": [{"slug": "fancy-sarees", "name": "Fancy", "parent": "sarees", "description": "..."}],  # omit "parent" for a new top-level section
   "renames": [{"slug": "silk-saree", "name": "Silk Saree – Olive Green"}],
   "products": [{
     "slug": "...", "name": "...", "category": "<category slug>", "price": 2500,
@@ -94,7 +94,7 @@ def main():
     new_cat_slugs = {c["slug"] for c in manifest.get("new_categories", [])}
     errors = []
     for c in manifest.get("new_categories", []):
-        if c["parent"] not in cats:
+        if c.get("parent") and c["parent"] not in cats and c["parent"] not in new_cat_slugs:
             errors.append(f"category {c['slug']}: unknown parent {c['parent']}")
     seen_names = set()
     for p in manifest["products"]:
@@ -115,10 +115,11 @@ def main():
     for c in manifest.get("new_categories", []):
         if c["slug"] in cats:
             continue
-        siblings = [x["sort"] for x in cats.values() if x["parent_id"] == cats[c["parent"]]["id"]]
+        parent_id = cats[c["parent"]]["id"] if c.get("parent") else None  # no parent = new top-level section
+        siblings = [x["sort"] for x in cats.values() if x["parent_id"] == parent_id]
         row = api("POST", "/rest/v1/categories", body={
             "slug": c["slug"], "name": c["name"], "description": c.get("description"),
-            "parent_id": cats[c["parent"]]["id"], "sort": max(siblings, default=0) + 1,
+            "parent_id": parent_id, "sort": max(siblings, default=0) + 1,
         })[0]
         cats[c["slug"]] = row
         print(f"✓ new category {c['name']} ({c['slug']})")
