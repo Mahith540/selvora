@@ -9,6 +9,7 @@ import { Selvedge } from "@/components/brand/brand";
 import { useCatalog } from "@/components/store/catalog-provider";
 import { Gallery } from "@/components/store/gallery";
 import { ProductCard } from "@/components/store/product-card";
+import { ReviewCard } from "@/components/store/review-card";
 import { SizeGuide } from "@/components/store/size-guide";
 import { StockBadge } from "@/components/store/stock-badge";
 import { WhatsAppButton } from "@/components/store/whatsapp";
@@ -81,6 +82,8 @@ export function ProductDetail({ slug }: { slug: string }) {
     url,
   });
   const occasions = catalog.occasions.filter((o) => product.occasionIds.includes(o.id));
+
+  const reviews = catalog.testimonials.filter((t) => t.isPublished && t.productId === product.id).sort((a, b) => a.sort - b.sort);
 
   const related = publicProducts(catalog)
     .filter((p) => p.id !== product.id && p.stockStatus !== "sold_out")
@@ -296,6 +299,17 @@ export function ProductDetail({ slug }: { slug: string }) {
             </Accordion>
           </div>
         </div>
+
+        {reviews.length > 0 && (
+          <section aria-labelledby="reviews-title" className="mt-16 md:mt-20">
+            <h2 id="reviews-title" className="mb-6 text-[1.85rem] md:text-[2.4rem]">What customers say</h2>
+            <ul className="grid gap-4 md:grid-cols-2">
+              {reviews.map((r) => (
+                <li key={r.id}><ReviewCard review={r} className="bg-sand/50 shadow-none" /></li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {related.length > 0 && (
           <section aria-labelledby="related-title" className="mt-20 md:mt-28">

@@ -74,6 +74,8 @@ export interface Testimonial {
   photo: string | null;
   productId: string | null;
   isPublished: boolean;
+  /** Customer's purchase confirmed — shows a "Verified purchase" badge. */
+  isVerified?: boolean;
   sort: number;
 }
 

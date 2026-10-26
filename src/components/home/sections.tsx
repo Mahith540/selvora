@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Quote } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SectionHeading, Selvedge } from "@/components/brand/brand";
 import { useCatalog } from "@/components/store/catalog-provider";
 import { ProductCard } from "@/components/store/product-card";
 import { Rail } from "@/components/store/rail";
+import { ReviewCard } from "@/components/store/review-card";
 import { WhatsAppButton } from "@/components/store/whatsapp";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -307,36 +308,9 @@ export function Testimonials() {
       <div className="container-page">
         <SectionHeading id="love-title" eyebrow="Customer love" title="Kind words from real people" align="center" />
         <Rail label="Testimonials" itemClassName="w-[85%] sm:w-[48%] lg:w-[calc(33.333%-0.7rem)]">
-          {items.map((t) => {
-            const product = products.find((p) => p.id === t.productId);
-            return (
-              <figure key={t.id} className="flex h-full flex-col rounded-2xl bg-card p-6 shadow-sm">
-                <Quote className="size-7 text-zari" aria-hidden />
-                <blockquote className="mt-3 flex-1 text-[1.05rem] leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3">
-                  {t.photo && (
-                    <span className="relative size-12 shrink-0 overflow-hidden rounded-full bg-sand">
-                      <Image src={t.photo} alt="" fill sizes="48px" className="object-cover" />
-                    </span>
-                  )}
-                  <span>
-                    <span className="block font-semibold">{t.name}</span>
-                    <span className="block text-sm text-muted-foreground">
-                      {t.location}
-                      {product && (
-                        <>
-                          {" · "}
-                          <Link href={`/product/${product.slug}`} className="underline hover:text-madder">
-                            {product.name}
-                          </Link>
-                        </>
-                      )}
-                    </span>
-                  </span>
-                </figcaption>
-              </figure>
-            );
-          })}
+          {items.map((t) => (
+            <ReviewCard key={t.id} review={t} product={products.find((p) => p.id === t.productId)} />
+          ))}
         </Rail>
       </div>
     </section>

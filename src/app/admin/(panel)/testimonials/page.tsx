@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Check, Eye, EyeOff, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, BadgeCheck, Check, Eye, EyeOff, Plus, Trash2 } from "lucide-react";
 import { PageTitle } from "@/components/admin/shell";
 import { SingleImage } from "@/components/admin/single-image";
 import { useCatalog } from "@/components/store/catalog-provider";
@@ -55,6 +55,14 @@ function Row({ t, index, ids }: { t: Testimonial; index: number; ids: string[] }
           )}
           <IconBtn label="Move up" disabled={index === 0} onClick={() => reorder("testimonials", ids, index, -1)}><ArrowUp /></IconBtn>
           <IconBtn label="Move down" disabled={index === ids.length - 1} onClick={() => reorder("testimonials", ids, index, 1)}><ArrowDown /></IconBtn>
+          <button
+            type="button"
+            aria-pressed={Boolean(t.isVerified)}
+            onClick={() => mutate(t.isVerified ? "Verified badge removed" : "Marked as verified purchase", (sb) => sb.from("testimonials").update({ is_verified: !t.isVerified }).eq("id", t.id))}
+            className={cn("flex h-11 items-center gap-1.5 rounded-lg border px-3 text-[0.88rem]", t.isVerified && "border-success/40 bg-[#e3efe5] text-success")}
+          >
+            <BadgeCheck className="size-4" aria-hidden /> {t.isVerified ? "Verified purchase" : "Mark verified"}
+          </button>
           <IconBtn label={t.isPublished ? "Hide" : "Show"} onClick={() => mutate(t.isPublished ? "Hidden" : "Visible", (sb) => sb.from("testimonials").update({ is_published: !t.isPublished }).eq("id", t.id))}>{t.isPublished ? <Eye /> : <EyeOff />}</IconBtn>
           <IconBtn label="Delete" danger onClick={() => confirm(`Delete ${t.name}'s testimonial?`) && void mutate("Deleted", (sb) => sb.from("testimonials").delete().eq("id", t.id))}><Trash2 /></IconBtn>
         </div>

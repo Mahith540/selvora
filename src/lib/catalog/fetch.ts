@@ -13,7 +13,7 @@ export interface ProductRow {
   is_featured: boolean; is_published: boolean; tags: string[] | null; created_at: string; updated_at: string;
   product_images?: ImageRow[]; product_variants?: VariantRow[]; product_occasions?: { occasion_id: string }[];
 }
-interface TestimonialRow { id: string; name: string; location: string | null; quote: string; photo: string | null; product_id: string | null; is_published: boolean; sort: number }
+interface TestimonialRow { id: string; name: string; location: string | null; quote: string; photo: string | null; product_id: string | null; is_published: boolean; is_verified?: boolean; sort: number }
 interface MediaRow { id: string; slot: SiteMedia["slot"]; url: string; storage_path?: string | null; alt: string | null; caption: string | null; link: string | null; sort: number }
 
 export const PRODUCT_SELECT = "*, product_images(*), product_variants(*), product_occasions(occasion_id)";
@@ -57,7 +57,7 @@ export function mapProduct(r: ProductRow): Product {
 }
 
 const mapTestimonial = (r: TestimonialRow): Testimonial => ({
-  id: r.id, name: r.name, location: r.location, quote: r.quote, photo: r.photo, productId: r.product_id, isPublished: r.is_published, sort: r.sort,
+  id: r.id, name: r.name, location: r.location, quote: r.quote, photo: r.photo, productId: r.product_id, isPublished: r.is_published, isVerified: Boolean(r.is_verified), sort: r.sort,
 });
 
 const mapMedia = (r: MediaRow): SiteMedia => ({
