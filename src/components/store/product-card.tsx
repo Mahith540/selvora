@@ -37,11 +37,17 @@ export function ProductCard({
   const isNew = newestIds(catalog).has(product.id);
   const soldOut = product.stockStatus === "sold_out";
   const href = productUrl(product);
+  // Jewellery is shot wide; show the whole piece instead of cropping it into the portrait card
+  const showWhole = path[0]?.slug === "jewellery";
 
   return (
     <article className="group relative flex flex-col" aria-labelledby={`p-${product.id}`}>
       <div className="relative overflow-hidden rounded-lg bg-sand">
         <Link href={href} tabIndex={-1} aria-hidden className="block aspect-[3/4]">
+          {cover && showWhole && (
+            // Soft, blurred copy of the photo fills the frame behind the full (uncropped) piece
+            <Image src={cover.urlSm ?? cover.url} alt="" fill sizes="200px" className="scale-125 object-cover blur-2xl saturate-125" />
+          )}
           {cover && (
             <Image
               src={cover.urlMd ?? cover.url}
@@ -50,7 +56,8 @@ export function ProductCard({
               sizes={sizes}
               priority={priority}
               className={cn(
-                "object-cover transition duration-700 ease-out motion-safe:group-hover:scale-[1.03]",
+                showWhole ? "object-contain drop-shadow-[0_8px_18px_rgb(34_27_23/0.18)]" : "object-cover",
+                "transition duration-700 ease-out motion-safe:group-hover:scale-[1.03]",
                 second && "md:group-hover:opacity-0",
                 soldOut && "grayscale-[60%] opacity-80",
               )}
