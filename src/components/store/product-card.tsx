@@ -14,6 +14,8 @@ import { useHydrated, useShop } from "@/stores/shop";
 import { AiBadge } from "./ai-badge";
 import { StockBadge } from "./stock-badge";
 
+const SHOW_WHOLE = new Set(["ruby-and-emerald-necklace-set", "black-thread-necklace"]);
+
 export function ProductCard({
   product,
   priority,
@@ -37,8 +39,8 @@ export function ProductCard({
   const isNew = newestIds(catalog).has(product.id);
   const soldOut = product.stockStatus === "sold_out";
   const href = productUrl(product);
-  // Jewellery is shot wide; show the whole piece instead of cropping it into the portrait card
-  const showWhole = path[0]?.slug === "jewellery";
+  // These pieces are shot wide; show the whole piece instead of cropping it into the portrait card
+  const showWhole = SHOW_WHOLE.has(product.slug);
 
   return (
     <article className="group relative flex flex-col" aria-labelledby={`p-${product.id}`}>

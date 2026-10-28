@@ -1,6 +1,8 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "selvora", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    { "name": "selvora", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
+    { "name": "yashashri-portfolio", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4322", "--directory", "/Users/mahithnaidu540/coding/Yashashri-Penikalapati/portfolio"], "port": 4322 },
+    { "name": "internship-radar", "runtimeExecutable": "/bin/sh", "runtimeArgs": ["-c", "cd /Users/mahithnaidu540/coding/internship-autopilot && exec .venv/bin/python -W ignore -m autopilot.app"], "port": 5050 }
   ]
 }
