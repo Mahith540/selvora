@@ -6,7 +6,7 @@ export const site = {
   name: "Selvora",
   tagline: "Woven stories, worn by you.",
   description:
-    "Selvora is a Hyderabad boutique for authentic, hard-to-find sarees and dresses — sourced from weaving towns, small workshops and hidden markets, and ordered with a simple WhatsApp message.",
+    "Selvora is a Hyderabad boutique for authentic, hard-to-find sarees, dresses and jewellery — sourced from weaving towns, small workshops and hidden markets, and ordered with a simple WhatsApp message.",
   /** About page headline */
   aboutTitle: "Pieces worth searching for.",
   story: [

@@ -16,7 +16,7 @@ export function Footer() {
           <Logo tone="ivory" tagline detail="full" className="text-[2rem]" />
           <p className="mt-4 max-w-xs font-display text-xl italic text-ivory">{site.tagline}</p>
           <p className="mt-3 max-w-sm text-[0.95rem] text-ivory/70">
-            Authentic, hard-to-find sarees and dresses, chosen by us for you. Based in {site.city}, delivering {site.delivery}.
+            Authentic, hard-to-find sarees, dresses and jewellery, chosen by us for you. Based in {site.city}, delivering {site.delivery}.
           </p>
         </div>
         <FooterCol title="Shop">

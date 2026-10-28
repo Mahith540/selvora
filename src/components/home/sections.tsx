@@ -23,6 +23,7 @@ export function Hero() {
   const catalog = useCatalog();
   const { media } = catalog;
   const hasDresses = topCategories(catalog).some((c) => c.slug === "dresses");
+  const hasJewellery = topCategories(catalog).some((c) => c.slug === "jewellery");
   const [main, second, third] = bySlot(media, "hero");
 
   return (
@@ -37,7 +38,7 @@ export function Hero() {
             Woven stories, <em className="text-madder">worn by you.</em>
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted-foreground text-pretty">
-            Ikkat, Banarasi, Jamdani, Kashmiri and pure silk sarees{hasDresses ? " — plus easy dresses under ₹2,000" : ""}. See something you love? Just message us.
+            Ikkat, Banarasi, Jamdani, Kashmiri and pure silk sarees{hasDresses ? " — plus easy dresses under ₹2,000" : ""}{hasJewellery ? " and temple & kundan jewellery to finish the look" : ""}. See something you love? Just message us.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href="/shop/sarees" className={cn(buttonVariants({ size: "xl" }), "font-semibold")}>
