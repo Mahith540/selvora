@@ -1,3 +1,4 @@
+import { saleActiveAt, salePrice } from "@/config/sale";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/store/product-detail";
@@ -58,7 +59,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         "@type": "Offer",
         url: absoluteUrl(productUrl(product)),
         priceCurrency: "INR",
-        price: product.price,
+        price: saleActiveAt(new Date(catalog.generatedAt).getTime()) ? salePrice(product.price) : product.price,
         availability: `https://schema.org/${availability}`,
         itemCondition: "https://schema.org/NewCondition",
         seller: { "@type": "Organization", name: site.name },

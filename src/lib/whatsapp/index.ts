@@ -1,3 +1,4 @@
+import { sale, saleActiveAt } from "@/config/sale";
 import { formatPrice, site } from "@/config/site";
 
 export type EnquirySource = "card" | "product" | "bag" | "float" | "sticky" | "contact" | "size-help";
@@ -21,6 +22,9 @@ export interface EnquiryLine {
   url: string;
 }
 
+/** Tells the boutique the price already includes the running sale discount. */
+const saleNote = () => (saleActiveAt(Date.now()) ? ` (${sale.name} price, ${sale.percent}% off)` : "");
+
 const variantText = (l: Pick<EnquiryLine, "colour" | "size">) =>
   [l.size && `Size ${l.size}`, l.colour && `Colour ${l.colour}`].filter(Boolean).join(", ");
 
@@ -28,7 +32,7 @@ export function productMessage(l: EnquiryLine) {
   const variant = variantText(l);
   return [
     `Hi Selvora! I'm interested in *${l.name}* (${l.category}).`,
-    `Price: ${formatPrice(l.price)}`,
+    `Price: ${formatPrice(l.price)}${saleNote()}`,
     variant ? `Size/Colour: ${variant}` : null,
     `Link: ${l.url}`,
     "",
@@ -50,7 +54,7 @@ export function bagMessage(lines: EnquiryLine[]) {
     "",
     ...items,
     "",
-    `Total: ${formatPrice(total)} (+ shipping)`,
+    `Total: ${formatPrice(total)}${saleNote()} (+ shipping)`,
     "",
     "Could you confirm availability and the shipping charge to my address?",
   ].join("\n");

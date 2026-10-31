@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { Logo } from "@/components/brand/brand";
-import { useCatalog } from "@/components/store/catalog-provider";
+import { useCatalog, useSaleActive } from "@/components/store/catalog-provider";
+import { sale } from "@/config/sale";
 import { SearchDialog } from "@/components/store/search-dialog";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { WhatsAppButton } from "@/components/store/whatsapp";
@@ -21,6 +22,7 @@ const NAV = [
 
 export function Header() {
   const catalog = useCatalog();
+  const onSale = useSaleActive();
   const pathname = usePathname();
   const hydrated = useHydrated();
   const wishCount = useShop((s) => s.wishlist.length);
@@ -58,10 +60,18 @@ export function Header() {
         Skip to content
       </a>
       <div className="bg-madder-deep text-ivory">
-        <p className="container-page py-1.5 text-center text-[0.82rem] tracking-wide">
-          We&rsquo;re new — our first customers get our best offers ·{" "}
-          <Link href="/about#early-title" className="whitespace-nowrap font-semibold underline underline-offset-2">See perks</Link>
-        </p>
+        {onSale ? (
+          <p className="container-page py-1.5 text-center text-[0.82rem] tracking-wide">
+            <span aria-hidden>🪔 </span>
+            <strong className="font-semibold">{sale.name} is live</strong> — {sale.percent}% off everything, till {sale.endsLabel} ·{" "}
+            <Link href="/shop" className="whitespace-nowrap font-semibold underline underline-offset-2">Shop now</Link>
+          </p>
+        ) : (
+          <p className="container-page py-1.5 text-center text-[0.82rem] tracking-wide">
+            We&rsquo;re new — our first customers get our best offers ·{" "}
+            <Link href="/about#early-title" className="whitespace-nowrap font-semibold underline underline-offset-2">See perks</Link>
+          </p>
+        )}
       </div>
       <header
         className={cn(

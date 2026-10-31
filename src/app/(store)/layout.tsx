@@ -8,7 +8,7 @@ import { getCatalog } from "@/lib/catalog/server";
 export default async function StoreLayout({ children }: LayoutProps<"/">) {
   const catalog = await getCatalog();
   return (
-    <CatalogProvider initial={catalog}>
+    <CatalogProvider initial={catalog} withSale>
       <Header />
       <main id="main" className="flex-1">
         {children}
