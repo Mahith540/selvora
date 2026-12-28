@@ -13,7 +13,7 @@ export const sale = {
   starts: "2026-12-28T00:00:00+05:30",
   /** Exclusive — the sale runs to the end of 4 Jan (IST). */
   ends: "2027-01-05T00:00:00+05:30",
-  endsLabel: "4 Jan",
+  endsLabel: "4\u00a0Jan",
 } as const;
 
 export const saleStart = new Date(sale.starts).getTime();
