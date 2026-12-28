@@ -5,16 +5,15 @@ import type { Catalog } from "@/lib/types";
  * the reduced price (with the original struck through) only inside this window,
  * and switches back by itself when it ends. Set `percent: 0` to turn it off early.
  *
- * The Diwali Sale 2026 (31 Oct – 8 Nov) has ended, so `percent` is 0. To run a
- * future sale, set a new name, percent, starts, ends and endsLabel.
+ * Past sales: Diwali Sale 2026 (10%, 31 Oct – 8 Nov).
  */
 export const sale = {
-  name: "Diwali Sale",
-  percent: 0,
-  starts: "2026-10-31T00:00:00+05:30",
-  /** Exclusive — the sale runs to the end of 8 Nov (IST). */
-  ends: "2026-11-09T00:00:00+05:30",
-  endsLabel: "8 Nov",
+  name: "New Year Sale",
+  percent: 20,
+  starts: "2026-12-28T00:00:00+05:30",
+  /** Exclusive — the sale runs to the end of 4 Jan (IST). */
+  ends: "2027-01-05T00:00:00+05:30",
+  endsLabel: "4 Jan",
 } as const;
 
 export const saleStart = new Date(sale.starts).getTime();

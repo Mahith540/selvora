@@ -62,7 +62,7 @@ export function Header() {
       <div className="bg-madder-deep text-ivory">
         {onSale ? (
           <p className="container-page py-1.5 text-center text-[0.82rem] tracking-wide">
-            <span aria-hidden>🪔 </span>
+            <span aria-hidden>✨ </span>
             <strong className="font-semibold">{sale.name} is live</strong> — {sale.percent}% off everything, till {sale.endsLabel} ·{" "}
             <Link href="/shop" className="whitespace-nowrap font-semibold underline underline-offset-2">Shop now</Link>
           </p>
